@@ -1,0 +1,493 @@
+/* DoRoboty theme: maps the legacy host token layers (--gui-*, --pp-*, shadcn bridge)
+   onto the DoRoboty design system tokens (--dr-*, see doroboty.css and
+   docs/design-system-doroboty/DESIGN.md). Imported last so it wins over tokens.css
+   and marketplace-components.css. Colour meanings: indigo = action, green = written
+   by the candidate, pink = added by the assistant, amber = flag with evidence. */
+:root {
+  --dr-font: "Inter Variable", Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* fonts */
+  --gui-font-brand: var(--dr-font);
+  --gui-font-ui: var(--dr-font);
+  --gui-font-editorial: var(--dr-font);
+  --gui-font-data: var(--dr-font);
+  --weight-brand-regular: 600;
+  --weight-brand-medium: 600;
+  --weight-brand-heavy: 700;
+  --pp-font-heading: var(--dr-font);
+  --pp-font: var(--dr-font);
+
+  /* type scale (tool scale from DESIGN.md §3.2) */
+  --gui-text-xxs: 12px;
+  --gui-leading-xxs: 16px;
+  --gui-text-xs: 13px;
+  --gui-leading-xs: 18px;
+  --gui-text-s: 15px;
+  --gui-leading-s: 24px;
+  --gui-text-m: 16px;
+  --gui-leading-m: 24px;
+  --gui-text-l: 20px;
+  --gui-leading-l: 26px;
+  --gui-text-xl: 28px;
+  --gui-leading-xl: 34px;
+  --gui-text-xxl: 36px;
+  --gui-leading-xxl: 42px;
+  --gui-tracking-l: 0;
+  --gui-tracking-xl: 0;
+
+  /* spacing scale 4/8/12/16/20/24/32 */
+  --gui-space-xxs: 4px;
+  --gui-space-xs: 8px;
+  --gui-space-s: 12px;
+  --gui-space-m: 16px;
+  --gui-space-l: 24px;
+  --gui-space-xl: 32px;
+  --gui-space-xxl: 48px;
+
+  /* radii 6 / 16 / 999 */
+  --gui-radius-xs: 6px;
+  --gui-radius-s: 6px;
+  --gui-radius-m: 16px;
+  --gui-radius-l: 16px;
+  --gui-radius-xl: 16px;
+  --radius: 6px;
+  --pp-radius: 16px;
+  --pp-radius-small: 6px;
+  --pp-radius-large: 16px;
+
+  /* neutrals */
+  --gui-neutral-1: var(--dr-surface);
+  --gui-neutral-2: var(--dr-surface);
+  --gui-neutral-3: var(--dr-surface-sunken);
+  --gui-neutral-4: var(--dr-line-strong);
+  --gui-neutral-5: var(--dr-line-strong);
+  --gui-neutral-6: var(--dr-subtle);
+  --gui-neutral-7: var(--dr-border-input);
+  --gui-neutral-8: var(--dr-muted);
+  --gui-neutral-9: var(--dr-ink-2);
+  --gui-neutral-10: var(--dr-ink);
+  --gui-canvas: var(--dr-bg);
+  --gui-surface: var(--dr-surface);
+  --gui-surface-muted: var(--dr-surface-sunken);
+  --gui-text: var(--dr-ink-2);
+  --gui-text-muted: var(--dr-muted);
+  --gui-text-muted-accessible: var(--dr-muted);
+  --gui-edge: var(--dr-line-strong);
+
+  /* accents: the pink Poster People action becomes the indigo action */
+  --gui-color-1: var(--dr-action);
+  --gui-color-1-transparent: var(--dr-action-soft);
+  --gui-color-2: var(--dr-ink);
+  --gui-color-3: var(--dr-flag-soft);
+  --gui-color-4: var(--dr-surface-sunken);
+  --gui-accent: var(--dr-action);
+  --gui-accent-text: #fff;
+  --gui-accent-text-accessible: #fff;
+  --gui-link: var(--dr-action);
+  --gui-focus: var(--dr-action);
+  --gui-success: var(--dr-success);
+  --gui-success-transparent: var(--dr-success-soft);
+  --gui-warning: var(--dr-flag-edge);
+  --gui-warning-transparent: var(--dr-flag-soft);
+  --gui-error: var(--dr-danger);
+  --gui-error-transparent: var(--dr-danger-soft);
+  --gui-danger: var(--dr-danger);
+  --gui-backdrop: rgba(20, 20, 21, 0.4);
+
+  /* Match Score stays a neutral fact: green is reserved for the candidate's own text. */
+  --gui-match-red: var(--dr-surface-sunken);
+  --gui-match-orange: var(--dr-surface-sunken);
+  --gui-match-yellow: var(--dr-surface-sunken);
+  --gui-match-green: var(--dr-surface-sunken);
+
+  /* controls */
+  --gui-control: var(--dr-surface);
+  --gui-control-hover: var(--dr-surface-sunken);
+  --gui-control-disabled: var(--dr-surface-sunken);
+  --gui-control-readonly: var(--dr-surface-sunken);
+
+  /* contours: soft card shadow and light lines instead of ink outlines */
+  --gui-shadow-s: var(--dr-shadow);
+  --gui-shadow-m: var(--dr-shadow);
+  --gui-shadow-l: var(--dr-shadow-overlay);
+  --gui-edge-shadow: var(--dr-shadow);
+  --gui-divider-top-shadow: inset 0 1px var(--dr-line);
+  --gui-divider-bottom-shadow: inset 0 -1px var(--dr-line);
+  --gui-divider-inline-end-shadow: inset -1px 0 var(--dr-line);
+  --gui-accent-bar-shadow: inset 3px 0 var(--dr-action);
+  --gui-control-shadow: inset 0 0 0 1px var(--dr-border-input), var(--dr-shadow-field);
+  --gui-control-focus-shadow: inset 0 0 0 1px var(--dr-action), 0 0 0 3px var(--dr-focus);
+  --gui-control-invalid-shadow: inset 0 0 0 1px var(--dr-danger);
+
+  /* motion: 150ms, no bounce */
+  --gui-motion-small: 150ms ease;
+  --gui-motion-large: 150ms ease;
+  --gui-scale-enter: 1;
+
+  /* marketplace (pp) layer */
+  --pp-paper: var(--dr-bg);
+  --pp-surface: var(--dr-surface);
+  --pp-ink: var(--dr-ink);
+  --pp-muted: var(--dr-muted);
+  --pp-line: var(--dr-line-strong);
+  --pp-action: var(--dr-action);
+  --pp-action-hover: var(--dr-action-hover);
+  --pp-fact: var(--dr-surface-sunken);
+  --pp-yellow: var(--dr-flag-soft);
+  --pp-surface-hover: var(--dr-surface-sunken);
+
+  /* shadcn bridge */
+  --background: var(--dr-bg);
+  --foreground: var(--dr-ink-2);
+  --card: var(--dr-surface);
+  --card-foreground: var(--dr-ink-2);
+  --popover: var(--dr-surface);
+  --popover-foreground: var(--dr-ink-2);
+  --primary: var(--dr-action);
+  --primary-foreground: #fff;
+  --secondary: var(--dr-surface-sunken);
+  --secondary-foreground: var(--dr-ink-2);
+  --muted: var(--dr-surface-sunken);
+  --muted-foreground: var(--dr-muted);
+  --accent: var(--dr-action-soft);
+  --accent-foreground: var(--dr-action);
+  --destructive: var(--dr-danger);
+  --border: var(--dr-line-strong);
+  --input: var(--dr-border-input);
+  --ring: var(--dr-action);
+}
+
+body {
+  background: var(--dr-bg);
+  color: var(--dr-ink-2);
+  font-family: var(--dr-font);
+  font-size: 15px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings: Inter 600 with the tool scale instead of the Poster People serif scale. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+[data-slot="dialog-title"],
+[data-slot="alert-dialog-title"] {
+  font-family: var(--dr-font);
+  font-weight: 600;
+  color: var(--dr-ink);
+  font-variation-settings: normal;
+}
+h1 {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0;
+}
+@media (min-width: 1024px) {
+  .prototype-section > h1,
+  .pp-container > header h1 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+}
+::selection {
+  background: var(--dr-focus);
+  color: var(--dr-ink);
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--dr-action);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--dr-focus);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- Host screen adjustments (Poster People scale → DoRoboty tool scale) ---------- */
+/* Page and record titles */
+.page-heading h1,
+.recruiting-header h1,
+.application-header h1 {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.02em;
+}
+/* Public hero titles keep a little more presence, still without the poster scale */
+.home-intro h1,
+.pp-intro-copy h1,
+.pp-offer-hero h1 {
+  font-size: 44px;
+  line-height: 50px;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 640px) {
+  .home-intro h1,
+  .pp-intro-copy h1,
+  .pp-offer-hero h1 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+}
+/* Section titles */
+.pp-results-title h2,
+.pp-offer-section h2,
+.pp-offer-related-heading h2,
+.pp-employer-top h2,
+.application-offer h2,
+.pp-dialog-heading h2,
+.pp-filter-heading h2,
+.pp-filter-dialog .pp-dialog-heading h2 {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+.recruiting-margin h2,
+.record-sheet h2 {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0;
+  margin-bottom: 12px;
+}
+/* Item and subsection titles */
+.pp-job-title,
+.pp-offer-section h3,
+.pp-offer-section [data-job-description] h3,
+.application-description [data-job-description] h3,
+.application-form-section h3,
+.pp-empty-state h3 {
+  font-size: 17px;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+.pp-offer-pay .pp-salary-tag,
+.pp-offer-pay .pp-salary-missing {
+  font-size: 18px;
+  line-height: 24px;
+}
+header a[aria-label="DoRoboty.ai — strona główna"] {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+.brand {
+  font-family: var(--dr-font);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Surfaces: DoRoboty card (shadow, 16px) instead of ink outlines */
+.record-sheet,
+.prototype-panel {
+  border: 0;
+  border-radius: var(--dr-r-card);
+  box-shadow: var(--dr-shadow);
+  background: var(--dr-surface);
+}
+.record-reading .contribution-card {
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* Current position in navigation: indigo, not ink */
+.nav-active,
+.nav-active:hover {
+  background: var(--dr-action-soft);
+  color: var(--dr-action);
+  font-weight: 600;
+}
+:where(.nav-active, .pp-category-tab.pp-selected, .pp-view-link[aria-current="page"]) {
+  --control-hover-bg: var(--dr-action-soft);
+  --control-hover-text: var(--dr-action);
+}
+
+/* Marketplace (public) adjustments */
+.pp-search-submit {
+  border: 0;
+  border-radius: var(--dr-r-ctl);
+  background: var(--dr-action);
+  color: #fff;
+  --control-hover-bg: var(--dr-action-hover);
+  --control-hover-text: #fff;
+}
+.pp-search-form {
+  box-shadow: var(--dr-shadow);
+  border-color: transparent;
+}
+.pp-category-tab.pp-selected {
+  background: var(--dr-action-soft);
+  color: var(--dr-action);
+  box-shadow: inset 0 0 0 1px var(--dr-action);
+}
+.pp-category-tab.pp-selected small {
+  color: var(--dr-action);
+}
+/* No marker highlight behind the hero line: expression comes from content (DESIGN.md §2). */
+.pp-intro-copy h1 span:before {
+  content: none;
+}
+/* Hero visuals replace the Poster People illustration (see hero-visual.tsx). */
+.hero-card-stage,
+.hero-shapes {
+  position: relative;
+  min-height: 320px;
+  width: 100%;
+  max-width: 460px;
+  justify-self: center;
+  align-self: center;
+}
+.hero-shape {
+  position: absolute;
+  display: block;
+}
+.hero-shape--circle {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: var(--dr-action-soft);
+  top: 0;
+  right: 10px;
+}
+.hero-shape--ring {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 1px solid var(--dr-focus);
+  bottom: 0;
+  left: 0;
+}
+.hero-shape--pill {
+  width: 180px;
+  height: 64px;
+  border-radius: var(--dr-r-pill);
+  background: var(--dr-surface-sunken);
+  bottom: 40px;
+  right: 0;
+}
+.hero-shape--square {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--dr-r-card);
+  background: var(--dr-surface);
+  box-shadow: var(--dr-shadow);
+  top: 70px;
+  left: 30px;
+  transform: rotate(-6deg);
+}
+.hero-shape--dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--dr-focus);
+  top: 40px;
+  left: 50%;
+}
+.hero-shapes {
+  min-height: 220px;
+}
+.hero-mock {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin: 40px 0 0 20px;
+  max-width: 380px;
+}
+.hero-mock__head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+}
+.hero-mock__name {
+  margin: 0;
+  font: 600 15px/20px var(--dr-font);
+  color: var(--dr-ink);
+}
+.hero-mock__meta,
+.hero-mock__share span {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--dr-muted);
+}
+.hero-mock__share {
+  margin-left: auto;
+  display: grid;
+  gap: 4px;
+  width: 120px;
+}
+.hero-mock__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+}
+.hero-mock__question {
+  width: 100%;
+  background: var(--dr-action-soft);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--dr-ink);
+}
+.hero-mock__question span {
+  display: block;
+  font: 600 11px/16px var(--dr-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dr-action);
+}
+.hero-mock--small {
+  position: absolute;
+  right: 0;
+  bottom: -10px;
+  margin: 0;
+  width: 170px;
+  padding: 12px 14px;
+}
+.hero-mock--small .dr-share {
+  width: 100%;
+}
+@media (max-width: 640px) {
+  .hero-card-stage {
+    min-height: 0;
+  }
+  .hero-mock {
+    margin: 0;
+  }
+  .hero-mock--small,
+  .hero-shapes {
+    display: none;
+  }
+}
+.pp-intro-copy h1,
+.pp-offer-hero h1 {
+  font-weight: 600;
+}
+.pp-view-link[aria-current="page"],
+.pp-view-link[aria-current="page"]:hover {
+  background: var(--dr-action-soft);
+  color: var(--dr-action);
+}

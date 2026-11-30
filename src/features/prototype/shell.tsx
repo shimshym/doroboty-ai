@@ -18,6 +18,7 @@ import { BrandMark } from "@/features/public/brand-mark";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { currentPerson } from "./model";
 import { usePrototype } from "./store";
+import { TesterGuide } from "./tester-guide";
 import { cn } from "@/lib/utils";
 const navigation = [
   { to: "/oferty", label: "Oferty" },
@@ -67,7 +68,7 @@ const employerNav = [
   ["/app/organizacja", "Organizacja", Building2],
 ] as const;
 export function Shell() {
-  const { state, issue, error, clearError } = usePrototype();
+  const { state, issue, error, clearError, changedElsewhere } = usePrototype();
   const person = currentPerson(state);
   const { pathname } = useLocation();
   const workspace = pathname.startsWith("/app") && person;
@@ -90,7 +91,17 @@ export function Shell() {
         : candidateNav;
   const content = (
     <>
+      <TesterGuide />
       <>
+        {changedElsewhere && (
+          <Notice>
+            Dane zmieniły się w innej karcie. Zmiany z tej karty nie są już zapisywane, żeby nie
+            nadpisać tamtych.{" "}
+            <button type="button" className="underline" onClick={() => window.location.reload()}>
+              Odśwież stronę
+            </button>
+          </Notice>
+        )}
         {issue && (
           <Notice>
             {issue}{" "}
@@ -289,6 +300,9 @@ export function Shell() {
                 <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
                   Praca dla ludzi, którzy potrafią z AI zbudować coś wartościowego — nie tylko
                   wpisać je do CV.
+                </p>
+                <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
+                  To prototyp kursu AIPH. Problem lub uwagę zgłoś w wątku prototypu na Circle.
                 </p>
               </div>
               <nav

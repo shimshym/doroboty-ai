@@ -1,0 +1,17 @@
+# Static build for the AIPH course prototype. Node version comes from .nvmrc.
+# Publishing is a manual decision; see docs/tasks/production-readiness-fixes.md.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# The published URL opens the guided P1 + P3 test path (src/main.tsx). Not a secret.
+[build.environment]
+  VITE_TESTER_ENTRY = "1"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"
+    X-Robots-Tag = "noindex, nofollow"

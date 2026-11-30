@@ -22,6 +22,83 @@
     "exampleSummary": "Doświadczenie w produktach B2B i automatyzacji obsługi. Podczas rozmowy warto doprecyzować zakres samodzielnych decyzji."
   },
   {
+    "id": "candidate-julia",
+    "role": "candidate",
+    "name": "Julia Mazur",
+    "headline": "Specjalistka ds. obsługi klienta · automatyzacje",
+    "bio": "",
+    "location": "Gdańsk",
+    "cv": "Julia Mazur — specjalistka ds. obsługi klienta\n2022–2026: zespół obsługi klienta w firmie e-commerce. Szablony odpowiedzi, prompty do asystenta, prezentacje dla sprzedaży.",
+    "exampleScore": 83,
+    "exampleSummary": "Doświadczenie w obsłudze klienta i asystentach AI. Warto dopytać o zakres samodzielnej pracy."
+  },
+  {
+    "id": "candidate-piotr",
+    "role": "candidate",
+    "name": "Piotr Lis",
+    "headline": "Analityk procesów · automatyzacje finansowe",
+    "bio": "",
+    "location": "Poznań",
+    "cv": "Piotr Lis — analityk procesów\n2021–2026: automatyzacja obsługi faktur i raportów w dziale finansów (Make, prompty, arkusze).",
+    "exampleScore": 71,
+    "exampleSummary": "Konkretne automatyzacje w finansach z mierzalnym skutkiem."
+  },
+  {
+    "id": "candidate-ewa",
+    "role": "candidate",
+    "name": "Ewa Dąbrowska",
+    "headline": "HR Business Partner · narzędzia AI w HR",
+    "bio": "",
+    "location": "Warszawa",
+    "cv": "Ewa Dąbrowska — HR Business Partner\n2020–2026: obsługa pracowników, baza pytań do chatbota HR, testy odpowiedzi.",
+    "exampleScore": 86,
+    "exampleSummary": "Doświadczenie z chatbotem HR i bazą wiedzy. Warto dopytać o własny zakres we wdrożeniu."
+  },
+  {
+    "id": "candidate-kamil",
+    "role": "candidate",
+    "name": "Kamil Wójcik",
+    "headline": "Product Manager · narzędzia raportowe",
+    "bio": "",
+    "location": "Wrocław",
+    "cv": "Kamil Wójcik — Product Manager\n2022–2026: discovery i rozwój narzędzia do raportów dla działu sprzedaży.",
+    "exampleScore": 79,
+    "exampleSummary": "Product discovery w narzędziach raportowych. Krótki opis własnej pracy."
+  },
+  {
+    "id": "candidate-zofia",
+    "role": "candidate",
+    "name": "Zofia Krawczyk",
+    "headline": "Product Manager · AI w usługach prawnych",
+    "bio": "",
+    "location": "Kraków",
+    "cv": "Zofia Krawczyk — Product Manager\n2023–2026: produkt do analizy umów dla kancelarii. Wywiady z klientami, kryteria jakości modelu, decyzje o zakresie.",
+    "exampleScore": 68,
+    "exampleSummary": "Własny opis decyzji produktowych i wyników. Asystent nie był używany."
+  },
+  {
+    "id": "candidate-jakub",
+    "role": "candidate",
+    "name": "Jakub Wróbel",
+    "headline": "ML Engineer · wyszukiwanie i ewaluacja",
+    "bio": "",
+    "location": "Warszawa",
+    "cv": "Jakub Wróbel — ML Engineer\n2022–2026: wyszukiwanie w dokumentacji, pipeline indeksowania, ewaluacja jakości wyników.",
+    "exampleScore": 82,
+    "exampleSummary": "Doświadczenie w wyszukiwaniu i ewaluacji. Warto dopytać o integrację z API."
+  },
+  {
+    "id": "candidate-marta",
+    "role": "candidate",
+    "name": "Marta Pawlak",
+    "headline": "Specjalistka AI · prompty i prezentacje",
+    "bio": "",
+    "location": "Łódź",
+    "cv": "Marta Pawlak — specjalistka AI\n2023–2026: prompty i dema rozwiązań AI dla klientów, udział w projekcie wyszukiwarki.",
+    "exampleScore": 83,
+    "exampleSummary": "Doświadczenie z rozwiązaniami AI i demo dla klientów."
+  },
+  {
     "id": "employer-brightlabs",
     "role": "employer",
     "companyId": "10000000-0000-4000-8000-000000000001",

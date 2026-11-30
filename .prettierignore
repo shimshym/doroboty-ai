@@ -7,3 +7,7 @@ artifacts
 
 # Preserve the versioned reference byte-for-byte; checked by its own scripts.
 docs/design-system/agent-kit/
+
+# Participant design system reference, kept as delivered.
+docs/design-system-doroboty/
+docs/production-readiness.html

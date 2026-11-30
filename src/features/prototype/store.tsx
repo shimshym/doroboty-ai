@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { initialState, transition, type Action, type State } from "./model";
-import { parseState, readState, saveState, type StoragePort } from "./storage";
+import { parseState, readState, saveState, STORAGE_KEY, type StoragePort } from "./storage";
 function browserStorage(): StoragePort | null {
   try {
     return window.localStorage;
@@ -14,16 +14,24 @@ function useStore() {
   const [issue, setIssue] = useState(loaded.issue);
   const [error, setError] = useState("");
   const [blocked, setBlocked] = useState(loaded.blocked);
+  const [changedElsewhere, setChangedElsewhere] = useState(false);
   const latest = useRef(state);
+  const elsewhere = useRef(false);
   function commit(next: State, replace = false) {
     latest.current = next;
     setState(next);
     setError("");
     if (blocked && !replace) return;
+    // Another tab saved newer data: keep working in memory but do not overwrite it.
+    if (elsewhere.current && !replace) return;
     try {
       saveState(browserStorage(), next);
       setIssue("");
       if (replace) setBlocked(false);
+      if (replace) {
+        elsewhere.current = false;
+        setChangedElsewhere(false);
+      }
     } catch (e) {
       setIssue((e as Error).message);
     }
@@ -54,11 +62,21 @@ function useStore() {
   useEffect(() => {
     document.documentElement.classList.remove("dark");
   }, []);
+  useEffect(() => {
+    function onStorage(event: StorageEvent) {
+      if (event.key !== STORAGE_KEY && event.key !== null) return;
+      elsewhere.current = true;
+      setChangedElsewhere(true);
+    }
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
   return {
     state,
     issue,
     error,
     blocked,
+    changedElsewhere,
     original: loaded.original,
     run,
     importState,

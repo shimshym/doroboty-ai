@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kandydaci · Strefa pracodawcy · DoRoboty.ai (ekran aplikacji w nowym stylu)</title>
+<link rel="stylesheet" href="../doroboty.css">
+<script src="../doroboty.js" defer></script>
+<style>@media (max-width: 760px) { .kd-who { display: none; } }</style>
+</head>
+<body class="dr">
+<a class="dr-visually-hidden" href="#tresc">Przejdź do treści</a>
+<nav class="dr-nav" aria-label="Strefa pracodawcy">
+  <div class="dr-container dr-nav__inner">
+    <a class="dr-nav__brand" href="#">DoRoboty<span>.ai</span></a>
+    <ul class="dr-nav__links">
+      <li><a class="dr-nav__link" href="#">Przegląd</a></li>
+      <li><a class="dr-nav__link" href="#">Moje oferty <span class="dr-count">2</span></a></li>
+      <li><a class="dr-nav__link" href="#" aria-current="page">Kandydaci <span class="dr-count dr-count--action">1</span></a></li>
+      <li><a class="dr-nav__link" href="#">Organizacja</a></li>
+    </ul>
+    <div class="dr-nav__end"><span class="dr-small kd-who" style="text-align:right;line-height:16px"><b style="color:var(--dr-ink);font-weight:600">Karolina Wiśniewska</b><br><span class="dr-caption">Rekruterka · BrightLabs</span></span><span class="dr-avatar dr-avatar--xs" aria-hidden="true">KW</span></div>
+    <button class="dr-btn dr-btn--secondary dr-btn--sm dr-nav__toggle" type="button" aria-expanded="false">Menu</button>
+  </div>
+</nav>
+
+<main id="tresc" class="dr-container dr-stack" style="gap:20px;padding-top:28px;padding-bottom:64px;max-width:960px">
+  <header class="dr-row" style="justify-content:space-between;align-items:flex-end">
+    <div><p class="dr-label" style="margin:0">Strefa pracodawcy</p><h1 class="dr-h1" style="margin-top:4px">Kandydaci</h1></div>
+    <a class="dr-btn dr-btn--secondary" href="#">Wszystkie oferty</a>
+  </header>
+
+  <form class="dr-search" role="search" onsubmit="return false"><label class="dr-visually-hidden" for="kq">Szukaj kandydata lub oferty</label><input class="dr-input" id="kq" type="search" placeholder="Szukaj kandydata lub oferty"></form>
+
+  <div class="dr-row" role="group" aria-label="Status aplikacji" data-dr-single>
+    <button class="dr-filter" type="button" data-dr-toggle aria-pressed="true">Wszystkie <span class="dr-filter__count">1</span></button>
+    <button class="dr-filter" type="button" data-dr-toggle aria-pressed="false">Aplikacja wysłana <span class="dr-filter__count">1</span></button>
+    <button class="dr-filter" type="button" data-dr-toggle aria-pressed="false">Zaproszeni <span class="dr-filter__count">0</span></button>
+  </div>
+
+  <article class="dr-card">
+    <div class="dr-card__head">
+      <span class="dr-avatar" aria-hidden="true">MN</span>
+      <div><h2 class="dr-card__title" style="font-size:18px;line-height:24px"><a href="#">Marek Nowak</a></h2><p class="dr-card__meta">Aplikuje na: AI Product Manager</p>
+        <div class="dr-row" style="margin-top:8px"><span class="dr-chip dr-chip--info">Aplikacja wysłana</span><span class="dr-chip">Match Score 72</span></div></div>
+    </div>
+    <div class="dr-card__section">
+      <p class="dr-label" style="margin:0 0 6px">Podsumowanie</p>
+      <p style="margin:0">Doświadczenie w produktach B2B i automatyzacji obsługi.</p>
+      <div class="dr-alert dr-alert--info" role="note" style="margin-top:12px"><span class="dr-alert__icon" aria-hidden="true">?</span><div><p class="dr-alert__title">O co zapytać na rozmowie</p><p class="dr-alert__body">Doprecyzować zakres samodzielnych decyzji.</p></div></div>
+    </div>
+    <div class="dr-card__foot"><button class="dr-btn dr-btn--primary" type="button" data-dr-toast="Zaproszenie wysłane (demo)">Zaproś na rozmowę</button><a class="dr-btn dr-btn--secondary" href="#">Otwórz aplikację</a><span class="dr-card__aside"><button class="dr-btn dr-btn--danger dr-btn--sm" type="button" data-dr-toast="Kandydat odrzucony (demo)" data-dr-toast-action="Cofnij">Odrzuć</button></span></div>
+  </article>
+</main>
+</body>
+</html>

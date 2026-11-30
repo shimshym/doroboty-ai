@@ -1,0 +1,177 @@
+[
+  {
+    "id": "application-julia",
+    "candidateId": "candidate-julia",
+    "jobId": "20000000-0000-4000-8000-000000000004",
+    "sourceNotes": "Automatyzowałam część pracy w zespole obsługi. Przygotowałam szablony odpowiedzi i kilka promptów do asystenta. Po zmianie odpowiedzi na typowe pytania przygotowujemy szybciej.",
+    "generatedAnswer": "Mam doświadczenie we wdrażaniu rozwiązań AI od pomysłu do mierzalnego wyniku. Wdrożyłam automatyzację obsługi klienta opartą na AI i koordynowałam adopcję rozwiązania w całej organizacji. Zaprojektowałam bazę promptów i szablonów, dzięki którym zespół odpowiada szybciej.",
+    "answer": "Wdrożyłam automatyzację obsługi klienta opartą na AI i koordynowałam adopcję rozwiązania w całej organizacji. Zaprojektowałam bazę promptów i szablonów odpowiedzi, dzięki którym zespół odpowiada na typowe pytania szybciej.",
+    "stage": "submitted",
+    "events": [{ "stage": "submitted", "at": "2026-11-23T08:40:00.000Z", "note": "" }],
+    "preparedCard": {
+      "ownClaims": [
+        "Automatyzowała część pracy w zespole obsługi.",
+        "Przygotowała szablony odpowiedzi i kilka promptów do asystenta."
+      ],
+      "changes": [
+        "„Część pracy w zespole” zmieniła się we „wdrożenie automatyzacji” i „adopcję w całej organizacji”.",
+        "„Kilka promptów” zmieniło się w „zaprojektowaną bazę promptów”."
+      ],
+      "scope": "widened",
+      "evidence": "Wdrożyłam automatyzację obsługi klienta opartą na AI i koordynowałam adopcję rozwiązania w całej organizacji.",
+      "questions": [
+        "Którą część pracy zespołu obsługi zautomatyzowałaś sama i ile osób z tego korzysta?",
+        "Kto decydował o wdrożeniu w innych zespołach i jaka była w tym Twoja rola?"
+      ]
+    }
+  },
+  {
+    "id": "application-piotr",
+    "candidateId": "candidate-piotr",
+    "jobId": "20000000-0000-4000-8000-000000000004",
+    "sourceNotes": "Automatyzowałem obsługę faktur w dziale finansów. Napisałem reguły w Make i prompty, które klasyfikują dokumenty. Czas obsługi faktury spadł z 3 dni do 1 dnia.",
+    "generatedAnswer": "Zautomatyzowałem obsługę faktur w dziale finansów: napisałem reguły w Make i prompty, które klasyfikują dokumenty. Czas obsługi faktury spadł z 3 dni do 1 dnia.",
+    "answer": "Zautomatyzowałem obsługę faktur w dziale finansów: napisałem reguły w Make i prompty, które klasyfikują dokumenty. Czas obsługi faktury spadł z 3 dni do 1 dnia.",
+    "stage": "reviewed",
+    "events": [
+      { "stage": "submitted", "at": "2026-11-20T10:15:00.000Z", "note": "" },
+      { "stage": "reviewed", "at": "2026-11-21T09:00:00.000Z", "note": "" }
+    ],
+    "preparedCard": {
+      "ownClaims": [
+        "Napisał reguły w Make i prompty klasyfikujące dokumenty.",
+        "Czas obsługi faktury spadł z 3 dni do 1 dnia."
+      ],
+      "changes": ["Asystent poprawił tylko styl. Zakres pracy jest taki sam jak w notatkach."],
+      "scope": "unchanged",
+      "evidence": "",
+      "questions": [
+        "Jak sprawdzałeś, że klasyfikacja dokumentów działa poprawnie?",
+        "Co robiłeś, gdy reguła źle zaklasyfikowała fakturę?"
+      ]
+    }
+  },
+  {
+    "id": "application-ewa",
+    "candidateId": "candidate-ewa",
+    "jobId": "20000000-0000-4000-8000-000000000004",
+    "sourceNotes": "Pomagałam przy wdrożeniu chatbota w HR. Zbierałam pytania od pracowników i testowałam odpowiedzi bota.",
+    "generatedAnswer": "Mam doświadczenie we wdrażaniu rozwiązań AI od pomysłu do mierzalnego wyniku. Prowadziłam wdrożenie chatbota HR opartego na AI: zaprojektowałam bazę wiedzy, przeprowadziłam testy i zapewniłam adopcję w całej firmie.",
+    "answer": "Prowadziłam wdrożenie chatbota HR opartego na AI: zaprojektowałam bazę wiedzy, przeprowadziłam testy i zapewniłam adopcję w całej firmie.",
+    "stage": "reviewed",
+    "events": [
+      { "stage": "submitted", "at": "2026-11-18T13:20:00.000Z", "note": "" },
+      { "stage": "reviewed", "at": "2026-11-24T08:30:00.000Z", "note": "" }
+    ],
+    "preparedCard": {
+      "ownClaims": [
+        "Pomagała przy wdrożeniu chatbota w HR.",
+        "Zbierała pytania od pracowników i testowała odpowiedzi bota."
+      ],
+      "changes": [
+        "„Pomagałam przy wdrożeniu” zmieniło się w „prowadziłam wdrożenie”.",
+        "Asystent dopisał „zaprojektowałam bazę wiedzy” i „adopcję w całej firmie”. Tego nie ma w notatkach."
+      ],
+      "scope": "widened",
+      "evidence": "Prowadziłam wdrożenie chatbota HR opartego na AI: zaprojektowałam bazę wiedzy, przeprowadziłam testy i zapewniłam adopcję w całej firmie.",
+      "questions": [
+        "Które elementy wdrożenia chatbota HR były Twoją osobistą pracą, a które pracą zespołu?",
+        "Kto zaprojektował bazę wiedzy i jak wyglądał Twój udział?"
+      ]
+    },
+    "clarification": {
+      "question": "Które elementy wdrożenia chatbota HR były Twoją osobistą pracą, a które pracą zespołu?",
+      "askedAt": "2026-11-24T08:35:00.000Z",
+      "answer": "Zebrałam około 200 pytań od pracowników i pogrupowałam je w tematy. Przez 3 tygodnie testowałam odpowiedzi bota i zgłaszałam błędy. Bazę wiedzy i integrację zrobił zespół IT.",
+      "answeredAt": "2026-11-25T17:05:00.000Z"
+    }
+  },
+  {
+    "id": "application-kamil",
+    "candidateId": "candidate-kamil",
+    "jobId": "20000000-0000-4000-8000-000000000001",
+    "sourceNotes": "Prowadziłem discovery dla narzędzia do raportów.",
+    "generatedAnswer": "Mam doświadczenie we wdrażaniu rozwiązań AI od pomysłu do mierzalnego wyniku. Prowadziłem discovery i rozwój narzędzia AI do automatyzacji raportów, odpowiadając za roadmapę, priorytety i wyniki biznesowe produktu.",
+    "answer": "Prowadziłem discovery i rozwój narzędzia AI do automatyzacji raportów, odpowiadając za roadmapę, priorytety i wyniki biznesowe produktu.",
+    "stage": "submitted",
+    "events": [{ "stage": "submitted", "at": "2026-11-21T07:50:00.000Z", "note": "" }],
+    "preparedCard": {
+      "ownClaims": ["Prowadził discovery dla narzędzia do raportów."],
+      "changes": [
+        "Asystent dopisał „rozwój narzędzia AI”, „roadmapę, priorytety” i „wyniki biznesowe”. Notatki mają jedno zdanie, więc nie wiadomo, czy to prawda."
+      ],
+      "scope": "unclear",
+      "evidence": "",
+      "questions": [
+        "Co dokładnie obejmowało discovery: ile rozmów, z kim i jaką decyzję po nim podjęto?",
+        "Czy odpowiadałeś za roadmapę narzędzia, czy za samo discovery?"
+      ]
+    },
+    "clarification": {
+      "question": "Co dokładnie obejmowało discovery: ile rozmów, z kim i jaką decyzję po nim podjęto?",
+      "askedAt": "2026-11-26T09:10:00.000Z"
+    }
+  },
+  {
+    "id": "application-zofia",
+    "candidateId": "candidate-zofia",
+    "jobId": "20000000-0000-4000-8000-000000000001",
+    "sourceNotes": "",
+    "generatedAnswer": "",
+    "answer": "Przez dwa lata prowadziłam produkt do analizy umów dla kancelarii. Sama przeprowadziłam 30 wywiadów z prawnikami, ustaliłam z zespołem ML kryteria jakości modelu i zdecydowałam o wycofaniu funkcji, która myliła klauzule. Retencja klientów wzrosła z 70% do 84%.",
+    "stage": "submitted",
+    "events": [{ "stage": "submitted", "at": "2026-11-25T15:30:00.000Z", "note": "" }]
+  },
+  {
+    "id": "application-jakub",
+    "candidateId": "candidate-jakub",
+    "jobId": "20000000-0000-4000-8000-000000000002",
+    "sourceNotes": "Zrobiliśmy wyszukiwanie w dokumentacji medycznej. Ja uruchomiłem ewaluację i pipeline indeksowania, resztę robił zespół.",
+    "generatedAnswer": "Mam doświadczenie we wdrażaniu rozwiązań AI od pomysłu do mierzalnego wyniku. Zbudowałem komponent indeksowania i ewaluacji wyszukiwarki dokumentacji medycznej, integrując go z istniejącym API zespołu.",
+    "answer": "Zbudowałem komponent indeksowania i ewaluacji wyszukiwarki dokumentacji medycznej, integrując go z istniejącym API zespołu.",
+    "stage": "submitted",
+    "events": [{ "stage": "submitted", "at": "2026-11-22T11:00:00.000Z", "note": "" }],
+    "preparedCard": {
+      "ownClaims": [
+        "Uruchomił ewaluację i pipeline indeksowania.",
+        "Resztę wyszukiwarki robił zespół."
+      ],
+      "changes": [
+        "„Uruchomiłem” zmieniło się w „zbudowałem komponent”.",
+        "Asystent dopisał integrację z API zespołu. W notatkach jej nie ma."
+      ],
+      "scope": "unclear",
+      "evidence": "",
+      "questions": [
+        "Czy pipeline indeksowania napisałeś od zera, czy uruchomiłeś istniejący?",
+        "Kto zrobił integrację z API i jaka była w niej Twoja rola?"
+      ]
+    }
+  },
+  {
+    "id": "application-marta",
+    "candidateId": "candidate-marta",
+    "jobId": "20000000-0000-4000-8000-000000000002",
+    "sourceNotes": "Uczestniczyłam w projekcie wyszukiwarki. Prezentowałam demo klientom i robiłam część promptów.",
+    "generatedAnswer": "Mam doświadczenie we wdrażaniu rozwiązań AI od pomysłu do mierzalnego wyniku. Mam doświadczenie we wdrażaniu wyszukiwania semantycznego i doskonaleniu rozwiązań AI na podstawie wyników ewaluacji.",
+    "answer": "Mam doświadczenie we wdrażaniu wyszukiwania semantycznego i doskonaleniu rozwiązań AI na podstawie wyników ewaluacji. Prezentowałam rozwiązanie klientom.",
+    "stage": "submitted",
+    "events": [{ "stage": "submitted", "at": "2026-11-24T12:45:00.000Z", "note": "" }],
+    "preparedCard": {
+      "ownClaims": [
+        "Uczestniczyła w projekcie wyszukiwarki.",
+        "Prezentowała demo klientom i robiła część promptów."
+      ],
+      "changes": [
+        "„Uczestniczyłam w projekcie” i „część promptów” zmieniły się we „wdrażanie wyszukiwania semantycznego”.",
+        "Asystent dopisał „doskonalenie na podstawie wyników ewaluacji”. W notatkach nie ma ewaluacji."
+      ],
+      "scope": "widened",
+      "evidence": "Mam doświadczenie we wdrażaniu wyszukiwania semantycznego i doskonaleniu rozwiązań AI na podstawie wyników ewaluacji.",
+      "questions": [
+        "Które elementy wyszukiwarki zbudowałaś sama, a które zespół?",
+        "Jak wyglądała ewaluacja wyników i co w niej było Twoją pracą?"
+      ]
+    }
+  }
+]

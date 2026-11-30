@@ -3,6 +3,7 @@ import { usePostHog } from "@posthog/react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ApplicationRecord } from "./application-record";
+import { ContributionCard } from "./contribution-card";
 import { nextStages, stageLabels, type Application } from "./model";
 import { usePrototype } from "./store";
 
@@ -31,6 +32,17 @@ export function RecruitingApplication({ application }: { application: Applicatio
         audience="employer"
         history={application.events}
         statusRef={statusRef}
+        answerContent={
+          <ContributionCard
+            application={application}
+            onAddToNote={
+              availableStages.length > 0
+                ? (question) =>
+                    setNote((current) => (current ? `${current}\n${question}` : question))
+                : undefined
+            }
+          />
+        }
         footer={
           availableStages.length > 0 ? (
             <>
