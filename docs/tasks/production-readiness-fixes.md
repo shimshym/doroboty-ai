@@ -20,7 +20,7 @@ Out of scope (participant decisions): hosting provider, committing the branch, i
 ## Release decisions (participant, 2026-11-30)
 
 - Host: Netlify, built from this repository. Audience: AIPH participants and a few testing recruiters; synthetic data only.
-- Not deploying yet: the participant wants a clean pre-deployment report first. Connecting the site and the first publish are separate, explicit decisions.
+- First publish done on 2026-11-30 after the clean pre-deployment report (see "Published release" below).
 - Incident owner: the repository owner (shimshym). Testers report problems in the prototype thread on Circle; the footer, privacy page and error screen say so.
 
 ## Release on Netlify
@@ -28,6 +28,16 @@ Out of scope (participant decisions): hosting provider, committing the branch, i
 `netlify.toml` fixes the build (`npm run build`, publish `dist`, Node from `.nvmrc`) and adds basic headers (nosniff, no-referrer, DENY framing, noindex). A release is one Git commit; the deploy page in Netlify shows which commit it built. Before publishing a commit, run `./scripts/verify` on it.
 
 First connection (when the participant decides to deploy): app.netlify.com/start → "Connect Git repository now" → GitHub → shimshym/doroboty-ai → choose the branch to publish → keep the detected build settings from `netlify.toml`.
+
+### Published release (2026-11-30)
+
+- Netlify project: `doroboty-ai-tpkd`, linked to GitHub `shimshym/doroboty-ai`, production branch `p1-karta-wkladu`.
+- Production URL: https://doroboty-ai-tpkd.netlify.app/ (commit `94b136d`, deploy `6b0d58d112a3d13c2b2ea2de`).
+- Environment variables: none needed. The app is static, has no API keys, database or external login provider; role selection is simulated.
+- Visitor access: the Netlify team login applies only to non-production deploys. Production is open to anyone with the link and served with `noindex`.
+- Live headers checked with curl: HTTPS + HSTS, nosniff, no-referrer, DENY framing, `X-Robots-Tag: noindex, nofollow`.
+- Post-publish smoke check: all 7 steps passed in a fresh browser session (storage cleared) at desktop width and 390 px. The console had no errors and there were no failed requests. The export was checked in the page (a 44 KB `doroboty-scenariusz.json` blob) without saving the file.
+- Observations: Netlify shows a "Powered by Netlify" badge at the bottom right that partly covers content on mobile. Signing in with `next=/app/kandydaci/application-julia` lands on the candidate list, not the card. `./scripts/verify` had one flaky failure in `tests/e2e/prototype.spec.ts:598`, which passed 3/3 on rerun.
 
 ## Rollback
 

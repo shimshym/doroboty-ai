@@ -19,6 +19,7 @@ import { EmployerCandidates } from "./candidates-list";
 import { EmployerJobs, EmployerJobEditor, CompanyEditor } from "./employer";
 import { SettingsPage, PrivacyPage } from "./settings";
 import { CasePage } from "./case";
+import { StartTest } from "./tester-guide";
 function AppRoutes() {
   return (
     <Routes>
@@ -30,6 +31,7 @@ function AppRoutes() {
         <Route path="metodologia" element={<MethodologyPage />} />
         <Route path="polityka-prywatnosci" element={<PrivacyPage />} />
         <Route path="auth/:mode" element={<PersonPicker />} />
+        <Route path="start" element={<StartTest />} />
         <Route
           path="aplikuj/:slug"
           element={

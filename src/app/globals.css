@@ -11,6 +11,7 @@
 @import "@fontsource-variable/inter";
 @import "./doroboty.css";
 @import "./doroboty-theme.css";
+@import "./tester-guide.css";
 @import "./contribution.css";
 
 @theme inline {

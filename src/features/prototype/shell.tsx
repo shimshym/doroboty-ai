@@ -18,6 +18,7 @@ import { BrandMark } from "@/features/public/brand-mark";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { currentPerson } from "./model";
 import { usePrototype } from "./store";
+import { TesterGuide } from "./tester-guide";
 import { cn } from "@/lib/utils";
 const navigation = [
   { to: "/oferty", label: "Oferty" },
@@ -90,6 +91,7 @@ export function Shell() {
         : candidateNav;
   const content = (
     <>
+      <TesterGuide />
       <>
         {changedElsewhere && (
           <Notice>

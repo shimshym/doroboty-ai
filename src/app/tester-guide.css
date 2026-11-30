@@ -1,0 +1,114 @@
+/* Guided test path (tester-guide.tsx). Indigo marks the current step, green a finished one. */
+.tester-guide {
+  margin: 0 0 var(--dr-s6);
+  padding: var(--dr-s4) var(--dr-s5);
+  border-left: 3px solid var(--dr-action);
+  border-radius: 0 var(--dr-r-card) var(--dr-r-card) 0;
+  background: var(--dr-info-soft);
+  color: var(--dr-ink);
+  font-family: var(--dr-font);
+}
+.tester-guide__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--dr-s3);
+}
+.tester-guide__eyebrow {
+  margin: 0;
+  font: 600 12px/16px var(--dr-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dr-action);
+}
+.tester-guide__title {
+  margin: var(--dr-s1) 0 0;
+  font: 600 16px/22px var(--dr-font);
+  letter-spacing: -0.01em;
+}
+.tester-guide__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--dr-s3);
+  margin: var(--dr-s4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tester-guide__step {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: var(--dr-s2);
+  padding: var(--dr-s3);
+  border-radius: 10px;
+  background: var(--dr-surface);
+  box-shadow: var(--dr-shadow);
+}
+.tester-guide__step--current {
+  box-shadow: 0 0 0 2px var(--dr-action);
+}
+.tester-guide__step--todo {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--dr-line-strong);
+}
+.tester-guide__num {
+  display: grid;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--dr-r-pill);
+  font: 600 12px/1 var(--dr-font);
+  background: var(--dr-surface-sunken);
+  color: var(--dr-ink-2);
+}
+.tester-guide__step--current .tester-guide__num {
+  background: var(--dr-action);
+  color: #fff;
+}
+.tester-guide__step--done .tester-guide__num {
+  background: var(--dr-own-soft);
+  color: var(--dr-own);
+}
+.tester-guide__step-title {
+  margin: 2px 0 0;
+  font: 600 14px/20px var(--dr-font);
+}
+.tester-guide__step-body {
+  margin: var(--dr-s1) 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  /* --dr-muted is 4.43:1 on --dr-info-soft (todo steps); ink-2 keeps AA. */
+  color: var(--dr-ink-2);
+}
+.tester-guide__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dr-s2);
+  margin-top: var(--dr-s3);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--dr-ink-2);
+}
+.tester-guide__foot p {
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .tester-guide {
+    padding: var(--dr-s3) var(--dr-s4);
+  }
+  .tester-guide__steps {
+    grid-template-columns: 1fr;
+  }
+  /* On a phone only the current step stays open; the title above already names it. */
+  .tester-guide__step--done,
+  .tester-guide__step--todo {
+    display: none;
+  }
+}
+/* Public pages have no padded content column, so the guide brings its own. */
+#main:not(.main-content) > .tester-guide {
+  width: calc(100% - 40px);
+  max-width: 1296px;
+  margin: var(--dr-s4) auto;
+}

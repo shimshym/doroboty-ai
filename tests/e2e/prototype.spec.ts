@@ -1025,6 +1025,49 @@ test("P1 + P3: contribution card flags widened scope, the candidate answers with
   await expect(page.getByText("Napisane przez kandydata, bez asystenta")).toBeVisible();
 });
 
+test("tester guide: #/start opens Julia's card and the guide follows the P1 + P3 path", async ({
+  page,
+}) => {
+  await page.goto("/#/start");
+  await expect(page).toHaveURL(/#\/app\/kandydaci\/application-julia$/);
+  const guide = page.getByRole("region", { name: /Krok 1 z 3/ });
+  await expect(guide).toBeVisible();
+  // Already on the right view: the current step offers no redundant button.
+  await expect(guide.getByRole("button", { name: "Otwórz kartę Julii" })).toHaveCount(0);
+  expect((await new AxeBuilder({ page }).include(".tester-guide").analyze()).violations).toEqual(
+    [],
+  );
+
+  await page.getByRole("button", { name: "Dopytaj kandydata" }).click();
+  await page.getByRole("button", { name: "Wyślij pytanie" }).click();
+  await expect(page.locator("#tester-guide-title")).toHaveText(/Krok 2 z 3/);
+  await page.getByRole("button", { name: "Wejdź jako Julia", exact: true }).click();
+  await expect(page).toHaveURL(/#\/app\/aplikacje\/application-julia$/);
+  const own = "Szablony przygotowałam sama. Korzysta z nich dwanaście osób z zespołu.";
+  await page.getByLabel("Twoja odpowiedź").fill(own);
+  await page.getByRole("button", { name: "Wyślij odpowiedź" }).click();
+  await page.getByRole("button", { name: "Wejdź jako Karolina", exact: true }).click();
+  await expect(page).toHaveURL(/#\/app\/kandydaci\/application-julia$/);
+  await expect(page.getByText(own)).toBeVisible();
+  await expect(page.locator("#tester-guide-title")).toHaveText("Gotowe. To już cała ścieżka");
+
+  // Collapse persists across views; restart resets the scenario and returns to step 1.
+  await page.getByRole("button", { name: "Zwiń" }).click();
+  await page.goto("/#/");
+  await expect(page.getByRole("button", { name: "Pokaż kroki" })).toBeVisible();
+  await page.getByRole("button", { name: "Pokaż kroki" }).click();
+  await page.getByRole("button", { name: "Zacznij od nowa" }).click();
+  await expect(page).toHaveURL(/#\/app\/kandydaci\/application-julia$/);
+  await expect(page.locator("#tester-guide-title")).toHaveText(/Krok 1 z 3/);
+  await expect(page.getByText(own)).toHaveCount(0);
+});
+
+test("without #/start the guide stays hidden", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".tester-guide")).toHaveCount(0);
+  await expect(page).not.toHaveURL(/#\/start/);
+});
+
 test("simulated assistant proposal becomes a simulated contribution card for the employer", async ({
   page,
 }) => {
