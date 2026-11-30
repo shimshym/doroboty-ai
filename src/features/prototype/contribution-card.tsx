@@ -80,7 +80,7 @@ export function ClarificationChip({ application }: { application: Application })
 
 function AnswerWithHighlights({ card }: { card: Card }) {
   return (
-    <p className="contribution-answer">
+    <p className="contribution-answer" data-private>
       {card.segments.map((segment, index) =>
         segment.added ? (
           <mark key={index} className="dr-assist">
@@ -151,7 +151,9 @@ function EmployerClarification({ application, card }: { application: Application
         <h4 id={`${id}-title`} className="dr-label">
           Pytanie do kandydata
         </h4>
-        <p className="contribution-clarification__question">{c.question}</p>
+        <p className="contribution-clarification__question" data-private>
+          {c.question}
+        </p>
         <p className="dr-caption">
           Wysłane {dateFormat.format(new Date(c.askedAt))}
           {c.answeredAt
@@ -159,7 +161,7 @@ function EmployerClarification({ application, card }: { application: Application
             : ` · czeka na odpowiedź ${daysLabel(daysSince(c.askedAt))}`}
         </p>
         {c.answer ? (
-          <blockquote className="contribution-own-answer">
+          <blockquote className="contribution-own-answer" data-private>
             <span className="dr-chip dr-chip--own">Napisane przez kandydata, bez asystenta</span>
             <p>{c.answer}</p>
           </blockquote>

@@ -33,10 +33,12 @@ function EmployerQuestion({ application }: { application: Application }) {
   return (
     <section className="candidate-question" aria-labelledby={`${id}-title`}>
       <h3 id={`${id}-title`}>Pytanie od pracodawcy</h3>
-      <p className="font-semibold">{c.question}</p>
+      <p className="font-semibold" data-private>
+        {c.question}
+      </p>
       <p className="dr-caption">Wysłane {dateFormat.format(new Date(c.askedAt))}</p>
       {c.answer ? (
-        <blockquote className="contribution-own-answer">
+        <blockquote className="contribution-own-answer" data-private>
           <span className="dr-chip dr-chip--own">Twoja odpowiedź, bez asystenta</span>
           <p>{c.answer}</p>
         </blockquote>

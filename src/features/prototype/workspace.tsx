@@ -193,7 +193,7 @@ export function ProfilePage({ preview = false }: { preview?: boolean }) {
         {preview ? person.name : "Twój profil"}
       </PageTitle>
       {preview ? (
-        <div className="prototype-panel space-y-4">
+        <div className="prototype-panel space-y-4" data-private>
           <h2>{person.headline}</h2>
           <p>{person.location}</p>
           <p>{person.bio}</p>
@@ -377,7 +377,7 @@ export function ApplyPage() {
               </Button>
             </div>
             {generated && (
-              <div className="assistant-proposal" aria-live="polite">
+              <div className="assistant-proposal" aria-live="polite" data-private>
                 <p className="dr-label">Propozycja asystenta · symulacja</p>
                 <p>
                   {highlight(generated, notes, generated).map((segment, index) =>

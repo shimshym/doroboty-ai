@@ -24,7 +24,7 @@ FEATURES.md describes current behavior, not a roadmap. Update it in the same cha
 
 ## Required design system
 
-For every new or changed screen, follow [GUI.md](GUI.md) and the participant-accepted [DoRoboty DESIGN.md](docs/design-system-doroboty/DESIGN.md) with its [component documentation](docs/design-system-doroboty/components/komponenty.md). Colour meanings are product rules: indigo = action, green = written by the candidate, pink = added by the assistant, amber = flag with evidence. Adapt the system through src/app/doroboty.css and src/app/doroboty-theme.css together with the existing Base UI primitives and `render` API; keep hash routes, domain data and persistent local flows. Use local Inter only; no remote runtime dependencies. The Poster People kit in docs/design-system is history, not a visual target.
+For every new or changed screen, follow [GUI.md](GUI.md) and the participant-accepted [DoRoboty DESIGN.md](docs/design-system-doroboty/DESIGN.md) with its [component documentation](docs/design-system-doroboty/components/komponenty.md). Colour meanings are product rules: indigo = action, green = written by the candidate, pink = added by the assistant, amber = flag with evidence. Adapt the system through src/app/doroboty.css and src/app/doroboty-theme.css together with the existing Base UI primitives and `render` API; keep hash routes, domain data and persistent local flows. Use local Inter only; no remote runtime dependencies except opt-in PostHog analytics (src/lib/analytics.ts; mark private text with `data-private`). The Poster People kit in docs/design-system is history, not a visual target.
 
 ## Standards
 

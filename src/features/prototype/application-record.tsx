@@ -77,7 +77,7 @@ export function ApplicationRecord({
               content: answerContent ?? (
                 <>
                   <h3>Przesłana aplikacja</h3>
-                  <p>{application.answer}</p>
+                  <p data-private>{application.answer}</p>
                 </>
               ),
             },
