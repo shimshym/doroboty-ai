@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { usePostHog } from "@posthog/react";
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router";
 import { CheckCircle2, FileText } from "lucide-react";
 import { ConfettiBurst, type ConfettiOrigin } from "@/components/confetti-burst";
@@ -160,6 +161,7 @@ export function WorkspaceHome() {
 }
 export function ProfilePage({ preview = false }: { preview?: boolean }) {
   const { state, run } = usePrototype();
+  const posthog = usePostHog();
   const person = currentPerson(state)!;
   const [message, setMessage] = useState("");
   function save(e: FormEvent<HTMLFormElement>) {
@@ -175,8 +177,14 @@ export function ProfilePage({ preview = false }: { preview?: boolean }) {
           location: String(data.get("location")),
         },
       })
-    )
+    ) {
       setMessage("Profil został zapisany.");
+      if (
+        import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN &&
+        import.meta.env.VITE_PUBLIC_POSTHOG_HOST
+      )
+        posthog.capture("profile_saved");
+    }
   }
   return (
     <>
@@ -251,6 +259,7 @@ export function SavedPage() {
 export function ApplyPage() {
   const { slug } = useParams();
   const { state, run } = usePrototype();
+  const posthog = usePostHog();
   const person = currentPerson(state)!;
   const navigate = useNavigate();
   const job = publishedJobs(state).find((x) => x.slug === slug);
@@ -305,6 +314,16 @@ export function ApplyPage() {
     if (run({ type: "submit", jobId: job!.id, notes, generated: sentGenerated, answer, consent })) {
       submittedOnce.current = true;
       setSubmitted(true);
+      if (
+        import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN &&
+        import.meta.env.VITE_PUBLIC_POSTHOG_HOST
+      )
+        posthog.capture("application_submitted", {
+          job_category: job!.category,
+          remote_status: job!.remoteStatus,
+          seniority: job!.seniority,
+          application_answer_length: answerLength,
+        });
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const rect = sendButton.current?.getBoundingClientRect();
         if (rect)
@@ -484,8 +503,17 @@ export function ApplyPage() {
                       generated: usedProposal ? generated : "",
                       answer,
                     })
-                  )
+                  ) {
                     setMessage("Szkic został zapisany.");
+                    if (
+                      import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN &&
+                      import.meta.env.VITE_PUBLIC_POSTHOG_HOST
+                    )
+                      posthog.capture("application_draft_saved", {
+                        has_generated_content: Boolean(generated),
+                        application_answer_length: answerLength,
+                      });
+                  }
                 }}
               >
                 Zapisz szkic

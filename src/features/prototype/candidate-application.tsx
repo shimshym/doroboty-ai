@@ -1,3 +1,4 @@
+import { usePostHog } from "@posthog/react";
 import { useId, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -81,6 +82,7 @@ function EmployerQuestion({ application }: { application: Application }) {
 
 export function CandidateApplication({ application }: { application: Application }) {
   const { state, run } = usePrototype();
+  const posthog = usePostHog();
   const [confirming, setConfirming] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const statusRef = useRef<HTMLSpanElement>(null);
@@ -123,6 +125,13 @@ export function CandidateApplication({ application }: { application: Application
                       focusAfter.current = "status";
                       setConfirming(false);
                       setAnnouncement("Aplikacja została wycofana.");
+                      if (
+                        import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN &&
+                        import.meta.env.VITE_PUBLIC_POSTHOG_HOST
+                      )
+                        posthog.capture("application_withdrawn", {
+                          previous_stage: application.stage,
+                        });
                     }
                   }}
                 >

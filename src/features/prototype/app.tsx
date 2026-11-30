@@ -1,5 +1,7 @@
+import { useEffect, useRef } from "react";
+import { usePostHog } from "@posthog/react";
 import { HashRouter, Routes, Route, Navigate } from "react-router";
-import { PrototypeProvider } from "./store";
+import { PrototypeProvider, usePrototype } from "./store";
 import { ErrorBoundary } from "./error-boundary";
 import { Shell, NotFound } from "./shell";
 import HomePage from "./home";
@@ -19,6 +21,39 @@ import { EmployerCandidates } from "./candidates-list";
 import { EmployerJobs, EmployerJobEditor, CompanyEditor } from "./employer";
 import { SettingsPage, PrivacyPage } from "./settings";
 import { CasePage } from "./case";
+import { currentPerson } from "./model";
+import { posthogLog } from "@/lib/posthog-logs";
+
+function PostHogIdentity() {
+  const { state } = usePrototype();
+  const posthog = usePostHog();
+  const identifiedPersonId = useRef<string | null>(null);
+  const person = currentPerson(state);
+
+  useEffect(() => {
+    if (
+      !import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN ||
+      !import.meta.env.VITE_PUBLIC_POSTHOG_HOST
+    )
+      return;
+
+    if (!person) {
+      if (identifiedPersonId.current !== null) posthog.reset();
+      identifiedPersonId.current = null;
+      return;
+    }
+
+    if (identifiedPersonId.current === person.id) return;
+
+    if (identifiedPersonId.current !== null) posthog.reset();
+    posthog.identify(person.id, { role: person.role });
+    posthogLog.info("prototype_person_identified", { role: person.role });
+    identifiedPersonId.current = person.id;
+  }, [person, posthog]);
+
+  return null;
+}
+
 import { StartTest } from "./tester-guide";
 function AppRoutes() {
   return (
@@ -155,6 +190,7 @@ export function App() {
   return (
     <ErrorBoundary>
       <PrototypeProvider>
+        <PostHogIdentity />
         <HashRouter>
           <AppRoutes />
         </HashRouter>
