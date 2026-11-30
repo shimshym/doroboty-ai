@@ -13,6 +13,11 @@ if (posthogToken && posthogHost) {
   posthog.init(posthogToken, {
     api_host: posthogHost,
     defaults: "2026-08-30",
+    capture_exceptions: {
+      capture_unhandled_errors: true,
+      capture_unhandled_rejections: true,
+      capture_console_errors: false,
+    },
     logs: {
       serviceName: "doroboty-ai-case-web",
       environment: import.meta.env.MODE,

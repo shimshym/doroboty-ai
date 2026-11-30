@@ -190,6 +190,7 @@ export function App() {
   return (
     <ErrorBoundary>
       <PrototypeProvider>
+        <PostHogIdentity />
         <HashRouter>
           <AppRoutes />
         </HashRouter>
