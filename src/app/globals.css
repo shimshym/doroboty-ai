@@ -8,6 +8,10 @@
 @import "./records.css";
 @import "./application.css";
 @import "./interactions.css";
+@import "@fontsource-variable/inter";
+@import "./doroboty.css";
+@import "./doroboty-theme.css";
+@import "./contribution.css";
 
 @theme inline {
   --color-background: var(--background);

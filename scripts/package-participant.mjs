@@ -47,6 +47,7 @@ const entries = [
   "scripts/verify-participant.mjs",
   "docs/architecture.md",
   "docs/design-system",
+  "docs/design-system-doroboty",
   "docs/PARTICIPANT_GUIDE.md",
   "docs/SECURITY.md",
   "docs/case",

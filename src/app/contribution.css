@@ -1,0 +1,216 @@
+/* Contribution card (P1), clarifying question (P3) and the employer candidate list.
+   Built from DoRoboty tokens; see docs/design-system-doroboty/DESIGN.md §4. */
+.contribution-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dr-s4);
+}
+/* Card text sizes are explicit so host reading styles (.record-reading p) do not leak in. */
+.contribution-card p,
+.contribution-card li {
+  font-size: 14px;
+  line-height: 20px;
+}
+.contribution-card .dr-label,
+.contribution-card p.dr-label,
+.contribution-card h4.dr-label {
+  margin: 0 0 6px;
+  font: 600 12px/16px var(--dr-font);
+  letter-spacing: 0.06em;
+}
+.contribution-card p.dr-caption,
+.contribution-card .dr-caption {
+  font-size: 12px;
+  line-height: 16px;
+}
+.contribution-card p.dr-alert__title,
+.contribution-card p.dr-alert__body {
+  font-size: 14px;
+  line-height: 20px;
+}
+.contribution-card .dr-card__section {
+  margin-top: 0;
+}
+.contribution-title {
+  font: 600 18px/24px var(--dr-font);
+  color: var(--dr-ink);
+  margin: 0;
+}
+.contribution-share {
+  display: grid;
+  gap: 4px;
+  min-width: 170px;
+  text-align: left;
+}
+.contribution-share--compact {
+  width: 150px;
+  min-width: 0;
+}
+.contribution-card p.contribution-answer,
+.contribution-answer {
+  margin: 0;
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--dr-ink-2);
+}
+.contribution-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+}
+.contribution-columns {
+  display: grid;
+  gap: var(--dr-s4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.contribution-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.contribution-list li {
+  padding-left: 12px;
+  border-left: 3px solid var(--dr-line-strong);
+}
+.contribution-list--own li {
+  border-left-color: var(--dr-own-bar);
+}
+.contribution-list--assist li {
+  border-left-color: var(--dr-assist-bar);
+}
+.contribution-questions {
+  background: var(--dr-action-soft);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.contribution-questions__label {
+  font: 600 12px/16px var(--dr-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dr-action);
+  margin: 0 0 8px;
+}
+.contribution-questions ol {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--dr-ink);
+}
+.contribution-questions li span {
+  margin-right: 8px;
+}
+.contribution-questions li [data-slot="button"] {
+  vertical-align: middle;
+}
+.contribution-clarification {
+  display: grid;
+  gap: 8px;
+  padding-top: var(--dr-s4);
+  border-top: 1px solid var(--dr-line);
+}
+.contribution-clarification p {
+  margin: 0;
+}
+.contribution-clarification > [data-slot="button"] {
+  justify-self: start;
+}
+.contribution-clarification__question {
+  font-weight: 600;
+  color: var(--dr-ink);
+}
+.contribution-own-answer {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--dr-own-bar);
+  background: var(--dr-own-soft);
+  border-radius: 0 10px 10px 0;
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  color: var(--dr-ink);
+}
+.contribution-ask {
+  display: grid;
+  gap: 8px;
+}
+.contribution-source {
+  margin: 0;
+}
+.contribution-flag-icon {
+  display: inline-grid;
+  place-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--dr-flag);
+  color: #fff;
+  font-size: 10px;
+  line-height: 1;
+}
+
+/* Employer candidate list */
+.candidates-toolbar {
+  display: grid;
+  gap: var(--dr-s3);
+  margin-bottom: var(--dr-s4);
+}
+.candidate-row {
+  grid-template-columns: auto minmax(0, 1fr) 150px minmax(0, 220px);
+}
+.candidate-row .dr-list__title a:hover {
+  text-decoration: underline;
+}
+.candidate-row__signals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: flex-end;
+}
+@media (max-width: 760px) {
+  .candidate-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+  }
+  .candidate-row > .dr-avatar {
+    display: none;
+  }
+  .candidate-row > * {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+  .candidate-row__signals {
+    justify-content: flex-start;
+  }
+}
+
+/* Candidate application form: own notes and the simulated assistant */
+.assistant-proposal {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--dr-surface-sunken);
+}
+.assistant-proposal p {
+  margin: 0;
+}
+.assistant-disclosure {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--dr-muted);
+}
+.candidate-question {
+  display: grid;
+  gap: 10px;
+}
+.candidate-question p {
+  margin: 0;
+}

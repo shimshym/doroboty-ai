@@ -16,6 +16,8 @@ import { CvAttachment } from "./cv-attachment";
 import { MatchScore } from "./match-score";
 import { RecruitingApplication } from "./recruiting-application";
 import { CandidateApplication } from "./candidate-application";
+import { assistantProposal } from "./assistant";
+import { highlight } from "./contribution";
 
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -37,34 +39,51 @@ export function PersonPicker() {
       : state.people;
   const safeNext = next && /^\/(?!\/)/.test(next) && !next.startsWith("/auth") ? next : null;
   return (
-    <section className="prototype-section max-w-4xl">
+    <section className="prototype-section max-w-6xl">
       <h1>Wybierz osobę</h1>
       <p className="mt-4 mb-8 text-muted-foreground">
         Wybierz profil, z którego chcesz korzystać w prototypie. Hasło nie jest potrzebne.
       </p>
-      <div className="grid gap-5 sm:grid-cols-2">
-        {people.map((person) => (
-          <article key={person.id} className="prototype-panel">
-            <h2 className="text-xl">{person.name}</h2>
-            <p className="my-4 text-muted-foreground">{person.headline}</p>
-            <Button
-              variant="outline"
-              onClick={() => {
-                run({ type: "select_person", id: person.id });
-                navigate(
-                  person.role === "candidate"
-                    ? (safeNext ?? "/app")
-                    : person.role === "employer"
-                      ? "/app/oferty"
-                      : "/app/case",
-                );
-              }}
-            >
-              Wejdź jako {person.name}
-            </Button>
-          </article>
-        ))}
-      </div>
+      {(
+        [
+          ["employer", "Pracodawcy"],
+          ["candidate", "Kandydaci"],
+          ["operator", "Prowadzący"],
+        ] as const
+      ).map(([role, heading]) => {
+        const group = people.filter((person) => person.role === role);
+        if (!group.length) return null;
+        return (
+          <section key={role} className="mb-8" aria-labelledby={`people-${role}`}>
+            <h2 id={`people-${role}`} className="mb-4">
+              {heading}
+            </h2>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {group.map((person) => (
+                <article key={person.id} className="prototype-panel">
+                  <h3>{person.name}</h3>
+                  <p className="my-3 text-muted-foreground">{person.headline}</p>
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      run({ type: "select_person", id: person.id });
+                      navigate(
+                        person.role === "candidate"
+                          ? (safeNext ?? "/app")
+                          : person.role === "employer"
+                            ? "/app/kandydaci"
+                            : "/app/case",
+                      );
+                    }}
+                  >
+                    Wejdź jako {person.name}
+                  </Button>
+                </article>
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </section>
   );
 }
@@ -236,8 +255,9 @@ export function ApplyPage() {
   const navigate = useNavigate();
   const job = publishedJobs(state).find((x) => x.slug === slug);
   const draft = state.drafts.find((x) => x.jobId === job?.id && x.candidateId === person.id);
-  const notes = draft?.notes ?? "";
-  const generated = draft?.generated ?? "";
+  const [notes, setNotes] = useState(draft?.notes ?? "");
+  const [generated, setGenerated] = useState(draft?.generated ?? "");
+  const [usedProposal, setUsedProposal] = useState(!!draft?.generated);
   const [answer, setAnswer] = useState(draft?.answer ?? "");
   const [consent, setConsent] = useState(false);
   const [message, setMessage] = useState("");
@@ -281,7 +301,8 @@ export function ApplyPage() {
       document.getElementById("application-consent")?.focus();
       return;
     }
-    if (run({ type: "submit", jobId: job!.id, notes, generated, answer, consent })) {
+    const sentGenerated = usedProposal ? generated : "";
+    if (run({ type: "submit", jobId: job!.id, notes, generated: sentGenerated, answer, consent })) {
       submittedOnce.current = true;
       setSubmitted(true);
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -321,6 +342,74 @@ export function ApplyPage() {
               layout="row"
               contextLabel="CV z Twojego profilu"
             />
+          </section>
+          <section className="application-form-section" aria-labelledby="application-notes-title">
+            <h3 id="application-notes-title">Najpierw własnymi słowami</h3>
+            <p className="application-help">
+              Opcjonalnie: napisz krótko, co w projekcie zrobiłaś lub zrobiłeś osobiście. Asystent
+              zaproponuje na tej podstawie wersję odpowiedzi.
+            </p>
+            <Field label="Twoje notatki (opcjonalnie)">
+              <Textarea
+                disabled={submitted}
+                maxLength={12000}
+                rows={3}
+                value={notes}
+                aria-describedby="assistant-disclosure"
+                onChange={(e) => setNotes(e.target.value)}
+              />
+            </Field>
+            <p id="assistant-disclosure" className="assistant-disclosure">
+              Jeśli użyjesz propozycji, pracodawca zobaczy Twoje notatki obok wysłanej odpowiedzi
+              oraz fragmenty dopisane przez asystenta.
+            </p>
+            <div>
+              <Button
+                type="button"
+                variant="outline"
+                disabled={submitted || notes.trim().length < 20}
+                onClick={() => {
+                  setGenerated(assistantProposal(notes, job.title));
+                  setUsedProposal(false);
+                }}
+              >
+                {generated ? "Zaproponuj ponownie" : "Popraw z asystentem"}
+              </Button>
+            </div>
+            {generated && (
+              <div className="assistant-proposal" aria-live="polite">
+                <p className="dr-label">Propozycja asystenta · symulacja</p>
+                <p>
+                  {highlight(generated, notes, generated).map((segment, index) =>
+                    segment.added ? (
+                      <mark key={index} className="dr-assist">
+                        {segment.text}
+                      </mark>
+                    ) : (
+                      <span key={index}>{segment.text}</span>
+                    ),
+                  )}
+                </p>
+                <p className="dr-caption">
+                  Podświetlone fragmenty dopisał asystent. Zanim ich użyjesz, sprawdź, czy są
+                  prawdą.
+                </p>
+                <div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={submitted}
+                    onClick={() => {
+                      setAnswer(generated);
+                      setUsedProposal(true);
+                      setConsent(false);
+                    }}
+                  >
+                    Użyj propozycji
+                  </Button>
+                </div>
+              </div>
+            )}
           </section>
           <section
             className="application-form-section application-answer"
@@ -387,7 +476,15 @@ export function ApplyPage() {
                 disabled={submitted}
                 variant="outline"
                 onClick={() => {
-                  if (run({ type: "draft", jobId: job.id, notes, generated, answer }))
+                  if (
+                    run({
+                      type: "draft",
+                      jobId: job.id,
+                      notes,
+                      generated: usedProposal ? generated : "",
+                      answer,
+                    })
+                  )
                     setMessage("Szkic został zapisany.");
                 }}
               >
@@ -410,27 +507,25 @@ export function ApplyPage() {
     </section>
   );
 }
-export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
+export function ApplicationsPage() {
   const { state } = usePrototype();
   const person = currentPerson(state)!;
   const [query, setQuery] = useState("");
   const [params] = useSearchParams();
   const applications = state.applications.filter(
     (x) =>
-      (employer ? x.companyId === person.companyId : x.candidateId === person.id) &&
-      `${x.candidateName} ${x.jobTitle}`
-        .toLocaleLowerCase("pl")
-        .includes(query.toLocaleLowerCase("pl")),
+      x.candidateId === person.id &&
+      x.jobTitle.toLocaleLowerCase("pl").includes(query.toLocaleLowerCase("pl")),
   );
   return (
     <>
-      <PageTitle>{employer ? "Kandydaci" : "Moje aplikacje"}</PageTitle>
+      <PageTitle>Moje aplikacje</PageTitle>
       {params.has("wyslano") && (
         <Notice>
           <CheckCircle2 className="inline size-5" /> Aplikacja została wysłana.
         </Notice>
       )}
-      <Field label={employer ? "Szukaj kandydata lub oferty" : "Szukaj oferty"}>
+      <Field label="Szukaj oferty">
         <Input value={query} onChange={(e) => setQuery(e.target.value)} />
       </Field>
       <div className="mt-6 space-y-4">
@@ -441,20 +536,22 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
                 <div>
                   <Link
                     className="text-xl font-semibold text-[var(--gui-link)]"
-                    to={`${employer ? "/app/kandydaci" : "/app/aplikacje"}/${a.id}`}
+                    to={`/app/aplikacje/${a.id}`}
                   >
-                    {employer ? a.candidateName : a.jobTitle}
+                    {a.jobTitle}
                   </Link>
                   <p className="my-3 text-muted-foreground">
-                    {employer
-                      ? a.jobTitle
-                      : state.companies.find((x) => x.id === a.companyId)?.name}
+                    {state.companies.find((x) => x.id === a.companyId)?.name}
                   </p>
                   <p>{stageLabels[a.stage]}</p>
+                  {a.clarification && !a.clarification.answer && (
+                    <p className="mt-3">
+                      <span className="dr-chip dr-chip--info">Pracodawca zadał Ci pytanie</span>
+                    </p>
+                  )}
                 </div>
                 <MatchScore score={a.score} />
               </div>
-              {employer && <p className="mt-4 text-muted-foreground">{a.summary}</p>}
             </article>
           ))
         ) : (

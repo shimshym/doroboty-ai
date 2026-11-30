@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oferty pracy · DoRoboty.ai (ekran aplikacji w nowym stylu)</title>
+<link rel="stylesheet" href="../doroboty.css">
+<script src="../doroboty.js" defer></script>
+<style>
+  /* układ tego ekranu: filtry + lista */
+  .of-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .of-filters fieldset { border: 0; margin: 0; padding: 14px 0; border-top: 1px solid var(--dr-line); display: grid; gap: 8px; }
+  .of-filters fieldset:first-of-type { border-top: 0; padding-top: 4px; }
+  .of-filters legend { padding: 0; margin-bottom: 6px; }
+  .of-job { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: start; }
+  .of-job__side { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 170px; }
+  .of-search { display: grid; grid-template-columns: minmax(0, 1fr) 200px auto; gap: 8px; }
+  @media (max-width: 860px) {
+    .of-layout { grid-template-columns: 1fr; }
+    .of-filters { display: none; }
+    .of-search { grid-template-columns: 1fr; }
+    .of-job { grid-template-columns: auto minmax(0, 1fr); }
+    .of-job__side { grid-column: 2; text-align: left; align-items: flex-start; min-width: 0; }
+  }
+</style>
+</head>
+<body class="dr">
+<a class="dr-visually-hidden" href="#tresc">Przejdź do treści</a>
+<nav class="dr-nav" aria-label="Główna">
+  <div class="dr-container dr-nav__inner">
+    <a class="dr-nav__brand" href="#">DoRoboty<span>.ai</span></a>
+    <ul class="dr-nav__links">
+      <li><a class="dr-nav__link" href="#" aria-current="page">Oferty</a></li>
+      <li><a class="dr-nav__link" href="#">Metodologia</a></li>
+      <li><a class="dr-nav__link" href="#">Dla firm</a></li>
+    </ul>
+    <div class="dr-nav__end"><a class="dr-btn dr-btn--secondary dr-btn--sm" href="#">Moje konto</a></div>
+    <button class="dr-btn dr-btn--secondary dr-btn--sm dr-nav__toggle" type="button" aria-expanded="false">Menu</button>
+  </div>
+</nav>
+
+<main id="tresc" class="dr-container" style="padding-top:36px;padding-bottom:64px">
+  <header style="max-width:720px">
+    <h1 class="dr-h1" style="font-size:34px;line-height:40px">Dobra robota. Z AI w środku.</h1>
+    <p class="dr-small" style="font-size:16px;line-height:24px;margin:8px 0 0">Dla ludzi, którzy tworzą, wdrażają i rozwijają AI. Znajdź rolę, w której zrobisz coś dobrego.</p>
+  </header>
+
+  <form class="of-search" role="search" style="margin-top:24px" onsubmit="return false">
+    <div class="dr-field"><label class="dr-visually-hidden" for="q">Szukaj ofert</label><input class="dr-input" id="q" type="search" placeholder="Stanowisko, firma lub słowo kluczowe"></div>
+    <div class="dr-field"><label class="dr-visually-hidden" for="loc">Lokalizacja</label><select class="dr-select" id="loc"><option>Cała Polska</option><option>Warszawa</option><option>Polska</option><option>Wrocław</option><option>Europa</option></select></div>
+    <button class="dr-btn dr-btn--primary" type="submit">Szukaj</button>
+  </form>
+
+  <div class="dr-row" role="group" aria-label="Kategoria" data-dr-single style="margin-top:16px">
+    <button class="dr-filter" type="button" data-dr-toggle aria-pressed="true">Wszystkie oferty <span class="dr-filter__count">6</span></button>
+    <button class="dr-filter" type="button" data-dr-toggle aria-pressed="false">Build · Twórz AI <span class="dr-filter__count">2</span></button>
+    <button class="dr-filter" type="button" data-dr-toggle aria-pressed="false">Apply · Wdrażaj AI <span class="dr-filter__count">2</span></button>
+    <button class="dr-filter" type="button" data-dr-toggle aria-pressed="false">Lead · Wyznaczaj kierunek <span class="dr-filter__count">2</span></button>
+  </div>
+
+  <div class="of-layout" style="margin-top:28px">
+    <aside class="dr-card of-filters" aria-label="Filtry" style="padding:16px 18px">
+      <div class="dr-row" style="justify-content:space-between;margin-bottom:6px"><h2 class="dr-h3">Po Twojemu</h2><button class="dr-btn dr-btn--ghost dr-btn--sm" type="button">Wyczyść</button></div>
+      <fieldset><legend class="dr-label">Tryb pracy</legend><label class="dr-check"><input type="checkbox"><span>Stacjonarnie</span></label><label class="dr-check"><input type="checkbox"><span>Hybrydowo</span></label><label class="dr-check"><input type="checkbox"><span>Zdalnie</span></label></fieldset>
+      <fieldset><legend class="dr-label">Doświadczenie</legend><label class="dr-check"><input type="checkbox"><span>Junior</span></label><label class="dr-check"><input type="checkbox"><span>Mid</span></label><label class="dr-check"><input type="checkbox"><span>Senior</span></label><label class="dr-check"><input type="checkbox"><span>Lead</span></label></fieldset>
+      <fieldset><legend class="dr-label">Forma współpracy</legend><label class="dr-check"><input type="checkbox"><span>Umowa o pracę</span></label><label class="dr-check"><input type="checkbox"><span>B2B</span></label><label class="dr-check"><input type="checkbox"><span>Umowa zlecenie</span></label></fieldset>
+      <fieldset><legend class="dr-label">Funkcja</legend><label class="dr-check"><input type="checkbox"><span>Product</span></label><label class="dr-check"><input type="checkbox"><span>Engineering</span></label><label class="dr-check"><input type="checkbox"><span>Data</span></label><label class="dr-check"><input type="checkbox"><span>Design</span></label><label class="dr-check"><input type="checkbox"><span>Marketing</span></label><label class="dr-check"><input type="checkbox"><span>Operations</span></label></fieldset>
+    </aside>
+
+    <section aria-labelledby="h-oferty">
+      <div class="dr-row" style="justify-content:space-between;margin-bottom:12px">
+        <h2 class="dr-h2" id="h-oferty">Oferty pracy <span class="dr-count">6</span></h2>
+        <div class="dr-row"><label class="dr-visually-hidden" for="sort">Sortuj</label><select class="dr-select" id="sort" style="width:auto;min-height:32px;padding-top:4px;padding-bottom:4px;font-size:14px"><option>Najnowsze</option><option>Najwyższe widełki</option></select><div class="dr-segment" role="group" aria-label="Widok" data-dr-single><button type="button" data-dr-toggle aria-pressed="true">Lista</button><button type="button" data-dr-toggle aria-pressed="false">Mapa</button></div></div>
+      </div>
+      <div class="dr-stack" style="gap:12px">
+        <!-- 1 -->
+        <article class="dr-card dr-card--interactive of-job"><span class="dr-avatar dr-avatar--sm dr-avatar--logo" aria-hidden="true">B</span>
+          <div><p class="dr-caption" style="margin:0">BrightLabs · Lead</p><h3 class="dr-card__title" style="font-size:18px;line-height:24px;margin-top:2px"><a href="#">AI Product Manager</a></h3><p class="dr-card__meta">Warszawa · Hybrydowo · Senior</p><div class="dr-job__facts" style="margin-top:8px"><span class="dr-chip">Product</span></div></div>
+          <div class="of-job__side"><span class="dr-job__salary" style="font-size:16px">22 000–29 000 zł</span><span class="dr-caption">Umowa o pracę · brutto / mies.</span><span class="dr-caption">28.09.2026</span><a class="dr-btn dr-btn--ghost dr-btn--sm" href="#" style="margin-top:4px">Zobacz rolę →</a></div></article>
+        <!-- 2 -->
+        <article class="dr-card dr-card--interactive of-job"><span class="dr-avatar dr-avatar--sm dr-avatar--logo" aria-hidden="true">NH</span>
+          <div><p class="dr-caption" style="margin:0">Northstar Health · Build</p><h3 class="dr-card__title" style="font-size:18px;line-height:24px;margin-top:2px"><a href="#">Staff AI Engineer</a></h3><p class="dr-card__meta">Polska · Zdalnie · Lead</p><div class="dr-job__facts" style="margin-top:8px"><span class="dr-chip">Engineering</span></div></div>
+          <div class="of-job__side"><span class="dr-job__salary" style="font-size:16px">30 000–39 000 zł</span><span class="dr-caption">B2B · netto + VAT / mies.</span><span class="dr-caption">25.09.2026</span><a class="dr-btn dr-btn--ghost dr-btn--sm" href="#" style="margin-top:4px">Zobacz rolę →</a></div></article>
+        <!-- 3 -->
+        <article class="dr-card dr-card--interactive of-job"><span class="dr-avatar dr-avatar--sm dr-avatar--logo" aria-hidden="true">PS</span>
+          <div><p class="dr-caption" style="margin:0">Plain Sight · Apply</p><h3 class="dr-card__title" style="font-size:18px;line-height:24px;margin-top:2px"><a href="#">Senior Product Designer — AI</a></h3><p class="dr-card__meta">Wrocław / Warszawa · Hybrydowo · Senior</p><div class="dr-job__facts" style="margin-top:8px"><span class="dr-chip">Design</span></div></div>
+          <div class="of-job__side"><span class="dr-job__salary" style="font-size:16px">18 000–24 000 zł</span><span class="dr-caption">B2B · netto + VAT / mies.</span><span class="dr-caption">20.09.2026</span><a class="dr-btn dr-btn--ghost dr-btn--sm" href="#" style="margin-top:4px">Zobacz rolę →</a></div></article>
+        <!-- 4 -->
+        <article class="dr-card dr-card--interactive of-job"><span class="dr-avatar dr-avatar--sm dr-avatar--logo" aria-hidden="true">B</span>
+          <div><p class="dr-caption" style="margin:0">BrightLabs · Apply</p><h3 class="dr-card__title" style="font-size:18px;line-height:24px;margin-top:2px"><a href="#">AI Operations Specialist</a></h3><p class="dr-card__meta">Warszawa · Stacjonarnie · Mid</p><div class="dr-job__facts" style="margin-top:8px"><span class="dr-chip">Operations</span></div></div>
+          <div class="of-job__side"><span class="dr-job__salary" style="font-size:16px">11 000–16 000 zł</span><span class="dr-caption">Umowa o pracę · brutto / mies.</span><span class="dr-caption">16.09.2026</span><a class="dr-btn dr-btn--ghost dr-btn--sm" href="#" style="margin-top:4px">Zobacz rolę →</a></div></article>
+        <!-- 5 -->
+        <article class="dr-card dr-card--interactive of-job"><span class="dr-avatar dr-avatar--sm dr-avatar--logo" aria-hidden="true">NH</span>
+          <div><p class="dr-caption" style="margin:0">Northstar Health · Lead</p><h3 class="dr-card__title" style="font-size:18px;line-height:24px;margin-top:2px"><a href="#">Growth Lead — AI Products</a></h3><p class="dr-card__meta">Europa · Zdalnie · Lead</p><div class="dr-job__facts" style="margin-top:8px"><span class="dr-chip">Marketing</span></div></div>
+          <div class="of-job__side"><span class="dr-job__salary" style="font-size:16px">65 000–82 000 EUR</span><span class="dr-caption">Umowa o pracę · brutto / rok</span><span class="dr-caption">10.09.2026</span><a class="dr-btn dr-btn--ghost dr-btn--sm" href="#" style="margin-top:4px">Zobacz rolę →</a></div></article>
+        <!-- 6 -->
+        <article class="dr-card dr-card--interactive of-job"><span class="dr-avatar dr-avatar--sm dr-avatar--logo" aria-hidden="true">PS</span>
+          <div><p class="dr-caption" style="margin:0">Plain Sight · Build</p><h3 class="dr-card__title" style="font-size:18px;line-height:24px;margin-top:2px"><a href="#">Machine Learning Engineer</a></h3><p class="dr-card__meta">Wrocław · Hybrydowo · Mid</p><div class="dr-job__facts" style="margin-top:8px"><span class="dr-chip">Data</span></div></div>
+          <div class="of-job__side"><span class="dr-job__salary" style="font-size:16px">19 000–26 000 zł</span><span class="dr-caption">B2B · netto + VAT / mies.</span><span class="dr-caption">8.09.2026</span><a class="dr-btn dr-btn--ghost dr-btn--sm" href="#" style="margin-top:4px">Zobacz rolę →</a></div></article>
+      </div>
+      <p class="dr-caption" style="margin-top:16px">Oferty 1–6 z 6</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

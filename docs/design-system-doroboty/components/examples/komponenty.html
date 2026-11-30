@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoRoboty.ai: katalog komponentów v1</title>
+<link rel="stylesheet" href="../doroboty.css">
+<script src="../doroboty.js" defer></script>
+<style>
+  /* tylko układ katalogu, nie część systemu */
+  .cat-sec { padding: 40px 0; border-top: 1px solid var(--dr-line); }
+  .cat-sec > header { margin-bottom: 20px; }
+  .cat-demo { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0 20px; }
+  .cat-col { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+  .cat-note { font-size: 13px; color: var(--dr-muted); margin: 4px 0 0; }
+  .cat-toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; margin-top: 12px; }
+</style>
+</head>
+<body class="dr">
+<main class="dr-container" style="padding-top:40px;padding-bottom:80px">
+  <p class="dr-label">DoRoboty.ai · design system v1 · 2026-11-29</p>
+  <h1 class="dr-h1" style="margin-top:6px">Katalog komponentów</h1>
+  <p class="dr-small" style="max-width:720px">Każdy komponent w wariantach i stanach. Style: <code>../doroboty.css</code>, zachowanie: <code>../doroboty.js</code>. Dokumentacja: <code>../komponenty.md</code>. Dane są przykładowe.</p>
+  <nav class="cat-toc" aria-label="Komponenty">
+    <a href="#przycisk">Przycisk</a><a href="#pola">Pola</a><a href="#wybor">Checkbox, radio, przełącznik</a><a href="#chipy">Chipy i filtry</a><a href="#nawigacja">Nawigacja</a><a href="#zakladki">Zakładki</a><a href="#karty">Karty</a><a href="#lista">Lista</a><a href="#tabela">Tabela</a><a href="#alerty">Komunikaty</a><a href="#dialog">Dialog i toast</a><a href="#pusty">Stan pusty i ładowanie</a><a href="#paginacja">Paginacja</a>
+  </nav>
+
+  <section class="cat-sec" id="przycisk" aria-labelledby="h-przycisk">
+    <header><h2 class="dr-h2" id="h-przycisk">Przycisk</h2><p class="cat-note">Główny: jedna główna akcja na widok. Drugorzędny: pozostałe akcje. Tekstowy (ghost): akcja w treści. Ryzykowny (danger): usuwanie, odrzucanie.</p></header>
+    <div class="cat-demo">
+      <button class="dr-btn dr-btn--primary" type="button">Opublikuj ogłoszenie</button>
+      <button class="dr-btn dr-btn--secondary" type="button">Zapisz szkic</button>
+      <button class="dr-btn dr-btn--ghost" type="button">Podgląd</button>
+      <button class="dr-btn dr-btn--danger" type="button">Zakończ publikację</button>
+    </div>
+    <div class="cat-demo">
+      <button class="dr-btn dr-btn--primary dr-btn--sm" type="button">Mały główny</button>
+      <button class="dr-btn dr-btn--secondary dr-btn--sm" type="button">Mały drugorzędny</button>
+      <button class="dr-btn dr-btn--primary" type="button" disabled>Wyłączony</button>
+      <button class="dr-btn dr-btn--primary" type="button" aria-busy="true">Zapisywanie…</button>
+      <button class="dr-btn dr-btn--secondary dr-btn--icon" type="button" aria-label="Więcej opcji">⋯</button>
+    </div>
+  </section>
+
+  <section class="cat-sec" id="pola" aria-labelledby="h-pola">
+    <header><h2 class="dr-h2" id="h-pola">Pola formularza</h2></header>
+    <div class="cat-col">
+      <div class="dr-field"><label class="dr-field__label" for="f1">Nazwa stanowiska<span class="dr-req" aria-hidden="true">*</span></label><input class="dr-input" id="f1" required aria-describedby="f1h" placeholder="np. Senior ML Engineer"><p class="dr-field__hint" id="f1h">Bez nazwy firmy i lokalizacji.</p></div>
+      <div class="dr-field"><label class="dr-field__label" for="f2">Widełki od (zł brutto)</label><input class="dr-input" id="f2" value="12000" aria-invalid="true" aria-describedby="f2e" inputmode="numeric"><p class="dr-field__error" id="f2e"><span aria-hidden="true">!</span>Kwota „od” jest wyższa niż „do”.</p></div>
+      <div class="dr-field"><label class="dr-field__label" for="f3">Kategoria</label><select class="dr-select" id="f3"><option>Build</option><option>Apply</option><option>Lead</option></select></div>
+      <div class="dr-field"><label class="dr-field__label" for="f4">Lokalizacja</label><input class="dr-input" id="f4" value="Zdalnie" disabled><p class="dr-field__hint">Ustawione w profilu firmy.</p></div>
+      <div class="dr-field" style="grid-column:1/-1"><label class="dr-field__label" for="f5">Opis obowiązków</label><textarea class="dr-textarea" id="f5" aria-describedby="f5h"></textarea><p class="dr-field__hint" id="f5h">Konkretne zadania z pierwszych 3 miesięcy działają lepiej niż lista technologii.</p></div>
+      <form class="dr-search" role="search" style="grid-column:1/-1" onsubmit="return false"><label class="dr-visually-hidden" for="f6">Szukaj kandydatów</label><input class="dr-input" id="f6" type="search" placeholder="Imię, stanowisko lub umiejętność"><button class="dr-btn dr-btn--primary" type="submit">Szukaj</button></form>
+    </div>
+  </section>
+
+  <section class="cat-sec" id="wybor" aria-labelledby="h-wybor">
+    <header><h2 class="dr-h2" id="h-wybor">Checkbox, radio, przełącznik</h2></header>
+    <div class="cat-col">
+      <fieldset style="border:0;padding:0;margin:0;display:grid;gap:10px"><legend class="dr-field__label" style="margin-bottom:8px">Powiadomienia</legend>
+        <label class="dr-check"><input type="checkbox" checked><span>Nowa aplikacja<small>E-mail od razu</small></span></label>
+        <label class="dr-check"><input type="checkbox"><span>Podsumowanie dnia</span></label>
+        <label class="dr-check"><input type="checkbox" disabled><span>SMS (niedostępne w pakiecie)</span></label>
+      </fieldset>
+      <fieldset style="border:0;padding:0;margin:0;display:grid;gap:10px"><legend class="dr-field__label" style="margin-bottom:8px">Okres publikacji</legend>
+        <label class="dr-check"><input type="radio" name="r1" checked><span>30 dni</span></label>
+        <label class="dr-check"><input type="radio" name="r1"><span>60 dni</span></label>
+      </fieldset>
+      <div style="display:grid;gap:12px;align-content:start"><span class="dr-field__label">Przełączniki</span>
+        <label class="dr-switch"><input type="checkbox" role="switch" checked><span>Przyjmuję aplikacje</span></label>
+        <label class="dr-switch"><input type="checkbox" role="switch"><span>Pokaż widełki</span></label>
+        <label class="dr-switch"><input type="checkbox" role="switch" disabled><span>Wyróżnienie (No Limit)</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat-sec" id="chipy" aria-labelledby="h-chipy">
+    <header><h2 class="dr-h2" id="h-chipy">Chipy, filtry, liczniki</h2><p class="cat-note">Chip to etykieta tylko do odczytu. Filtr to przycisk z <code>aria-pressed</code>. Maksymalnie 3 chipy na kartę.</p></header>
+    <div class="cat-demo">
+      <span class="dr-chip">czeka 6 dni</span><span class="dr-chip">Build</span><span class="dr-chip dr-chip--info">Nowe</span><span class="dr-chip dr-chip--success"><span class="dr-chip__dot"></span>Aktywne</span><span class="dr-chip dr-chip--flag">Wygasa za 3 dni</span><span class="dr-chip dr-chip--danger">Wstrzymane</span><span class="dr-chip dr-chip--own">napisał sam</span><span class="dr-chip dr-chip--assist">dopisał asystent</span>
+    </div>
+    <div class="cat-demo" role="group" aria-label="Filtry kategorii">
+      <button class="dr-filter" type="button" data-dr-toggle aria-pressed="true">Build <span class="dr-filter__count">12</span></button>
+      <button class="dr-filter" type="button" data-dr-toggle aria-pressed="false">Apply <span class="dr-filter__count">5</span></button>
+      <button class="dr-filter" type="button" data-dr-toggle aria-pressed="false">Lead <span class="dr-filter__count">2</span></button>
+      <span class="dr-count">8</span><span class="dr-count dr-count--action">3</span>
+    </div>
+    <div class="dr-segment" role="group" aria-label="Widok" data-dr-single>
+      <button type="button" data-dr-toggle aria-pressed="true">Lista</button><button type="button" data-dr-toggle aria-pressed="false">Karty</button>
+    </div>
+  </section>
+
+  <section class="cat-sec" id="nawigacja" aria-labelledby="h-nav">
+    <header><h2 class="dr-h2" id="h-nav">Nawigacja aplikacji i okruszki</h2><p class="cat-note">Poniżej 760px linki chowają się pod przyciskiem „Menu”.</p></header>
+    <nav class="dr-nav" aria-label="Główna" style="border:1px solid var(--dr-line);border-radius:12px">
+      <div class="dr-nav__inner" style="padding:0 16px">
+        <a class="dr-nav__brand" href="#">DoRoboty<span>.ai</span></a>
+        <ul class="dr-nav__links">
+          <li><a class="dr-nav__link" href="#" aria-current="page">Ogłoszenia <span class="dr-count">4</span></a></li>
+          <li><a class="dr-nav__link" href="#">Aplikacje <span class="dr-count dr-count--action">12</span></a></li>
+          <li><a class="dr-nav__link" href="#">Pakiety</a></li>
+          <li><a class="dr-nav__link" href="#">Firma</a></li>
+        </ul>
+        <div class="dr-nav__end"><button class="dr-btn dr-btn--primary dr-btn--sm" type="button">Nowe ogłoszenie</button><span class="dr-avatar dr-avatar--xs" aria-label="Konto: Anna Kowalska" role="img">AK</span></div>
+        <button class="dr-btn dr-btn--secondary dr-btn--sm dr-nav__toggle" type="button" aria-expanded="false">Menu</button>
+      </div>
+    </nav>
+    <nav aria-label="Okruszki" style="margin-top:16px"><ol class="dr-crumbs"><li><a href="#">Ogłoszenia</a></li><li><a href="#">Senior ML Engineer</a></li><li><span aria-current="page">Aplikacje</span></li></ol></nav>
+  </section>
+
+  <section class="cat-sec" id="zakladki" aria-labelledby="h-tabs">
+    <header><h2 class="dr-h2" id="h-tabs">Zakładki</h2><p class="cat-note">Strzałki ←/→, Home, End przełączają zakładki (wzorzec APG Tabs).</p></header>
+    <div data-dr-tabs>
+      <div class="dr-tabs__list" role="tablist" aria-label="Status ogłoszeń">
+        <button class="dr-tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Aktywne <span class="dr-count">4</span></button>
+        <button class="dr-tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">Szkice <span class="dr-count">1</span></button>
+        <button class="dr-tab" role="tab" id="t3" aria-controls="p3" aria-selected="false">Zakończone <span class="dr-count">9</span></button>
+      </div>
+      <div class="dr-tabs__panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">Panel: aktywne ogłoszenia.</div>
+      <div class="dr-tabs__panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>Panel: szkice.</div>
+      <div class="dr-tabs__panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>Panel: zakończone.</div>
+    </div>
+  </section>
+
+  <section class="cat-sec" id="karty" aria-labelledby="h-karty">
+    <header><h2 class="dr-h2" id="h-karty">Karty</h2><p class="cat-note">Karta ogłoszenia, karta pakietu, kafelek liczby, karta wkładu kandydata (z DESIGN.md).</p></header>
+    <div class="dr-grid" style="--dr-col:320px">
+      <article class="dr-card">
+        <div class="dr-card__head"><span class="dr-avatar dr-avatar--sm dr-avatar--logo" aria-hidden="true">NX</span><div style="min-width:0"><h3 class="dr-card__title"><a href="#">Senior ML Engineer</a></h3><p class="dr-card__meta">Nexa Robotics · Zdalnie</p></div></div>
+        <div class="dr-job__facts"><span class="dr-chip">Build</span><span class="dr-chip dr-chip--success"><span class="dr-chip__dot"></span>Aktywne</span><span class="dr-chip dr-chip--flag">Wygasa za 3 dni</span></div>
+        <div class="dr-card__section dr-job__stats"><div><b>1 284</b>wyświetlenia</div><div><b>37</b>aplikacji</div><div><b>5</b>zaproszonych</div></div>
+        <div class="dr-card__foot"><span class="dr-job__salary">18 000–24 000 zł</span><span class="dr-card__aside"><button class="dr-btn dr-btn--secondary dr-btn--sm" type="button">Przedłuż</button></span></div>
+      </article>
+      <article class="dr-card dr-plan dr-plan--featured">
+        <span class="dr-chip dr-chip--info dr-plan__badge">Najczęściej wybierany</span>
+        <div><h3 class="dr-h3">Pakiet 3 publikacji</h3><p class="dr-small" style="margin:4px 0 0">Na 3 ogłoszenia w ciągu 12 miesięcy.</p></div>
+        <div class="dr-plan__price">2 097 zł <small>netto · 699 zł / ogłoszenie</small></div>
+        <ul class="dr-plan__list"><li>30 dni publikacji każde</li><li>Match Score i asystent ogłoszeń</li><li>Odświeżenie co 7 dni</li></ul>
+        <button class="dr-btn dr-btn--primary dr-btn--block" type="button">Wybierz pakiet</button>
+      </article>
+      <div class="dr-stack">
+        <div class="dr-card dr-stat"><p class="dr-label" style="margin:0">Aplikacje w tym tygodniu</p><p class="dr-stat__value">37</p><p class="dr-stat__delta dr-stat__delta--up">+12 vs poprzedni tydzień</p></div>
+        <div class="dr-card dr-stat"><p class="dr-label" style="margin:0">Średni czas do zaproszenia</p><p class="dr-stat__value">8,4 dnia</p><p class="dr-stat__delta dr-stat__delta--down">+2,1 dnia, kandydaci odchodzą po 8+ dniach</p></div>
+      </div>
+    </div>
+    <article class="dr-card" style="max-width:720px;margin-top:20px">
+      <div class="dr-card__head"><span class="dr-avatar" aria-hidden="true">KW</span><div style="flex:1;min-width:0"><h3 class="dr-card__title" style="font-size:18px;line-height:24px">Katarzyna Wiśniewska-Kowalczyk</h3><p class="dr-card__meta">Aplikuje na: Senior ML Engineer · Build</p><div class="dr-row" style="margin-top:8px"><span class="dr-chip">czeka 6 dni</span><span class="dr-chip dr-chip--flag">Zakres poszerzony przez asystenta</span></div></div>
+        <div class="dr-card__aside" style="min-width:160px"><p class="dr-caption" style="margin:0">Tekst napisany samodzielnie</p><div class="dr-share" role="img" aria-label="38 procent tekstu napisane samodzielnie" style="margin:6px 0 4px"><i class="dr-share__own" style="width:38%"></i><i class="dr-share__assist" style="width:62%"></i></div><p class="dr-caption" style="margin:0;color:var(--dr-ink-2)">38% sam · 62% asystent</p></div></div>
+      <div class="dr-card__section"><p class="dr-label" style="margin:0 0 6px">Odpowiedź: największy projekt ML w produkcji</p><p style="margin:0">Zbudowałam pipeline do klasyfikacji zgłoszeń. <mark class="dr-assist">Zaprojektowałam architekturę MLOps dla całego zespołu,</mark> co skróciło obsługę o 30%.</p></div>
+      <div class="dr-card__foot"><button class="dr-btn dr-btn--primary" type="button">Zaproś na rozmowę</button><button class="dr-btn dr-btn--secondary" type="button">Odrzuć</button></div>
+    </article>
+  </section>
+
+  <section class="cat-sec" id="lista" aria-labelledby="h-lista">
+    <header><h2 class="dr-h2" id="h-lista">Lista z zaznaczaniem i paskiem akcji</h2><p class="cat-note">Zaznacz wiersz, żeby zobaczyć pasek akcji zbiorczych.</p></header>
+    <div class="dr-row" style="margin-bottom:10px"><label class="dr-check"><input type="checkbox" data-dr-select-all="apl"><span>Zaznacz wszystkie</span></label></div>
+    <ul class="dr-list" aria-label="Aplikacje">
+      <li class="dr-list__row"><input type="checkbox" data-dr-select="apl" aria-label="Zaznacz: Piotr Nowak"><span class="dr-avatar dr-avatar--sm" aria-hidden="true">PN</span><div class="dr-list__main"><p class="dr-list__title"><a href="#">Piotr Nowak</a></p><p class="dr-list__sub">Senior ML Engineer · aplikował 2 dni temu</p></div><span class="dr-chip dr-list__extra">Build</span><button class="dr-btn dr-btn--ghost dr-btn--sm" type="button">Otwórz</button></li>
+      <li class="dr-list__row"><input type="checkbox" data-dr-select="apl" aria-label="Zaznacz: Anna Zielińska"><span class="dr-avatar dr-avatar--sm" aria-hidden="true">AZ</span><div class="dr-list__main"><p class="dr-list__title"><a href="#">Anna Zielińska</a></p><p class="dr-list__sub">Senior ML Engineer · aplikowała 9 dni temu</p></div><span class="dr-chip dr-chip--flag dr-list__extra">czeka 9 dni</span><button class="dr-btn dr-btn--ghost dr-btn--sm" type="button">Otwórz</button></li>
+      <li class="dr-list__row"><input type="checkbox" data-dr-select="apl" aria-label="Zaznacz: Michał Wójcik-Lewandowski z bardzo długim nazwiskiem"><span class="dr-avatar dr-avatar--sm" aria-hidden="true">MW</span><div class="dr-list__main"><p class="dr-list__title"><a href="#">Michał Wójcik-Lewandowski, Principal Machine Learning Platform Engineer</a></p><p class="dr-list__sub">Senior ML Engineer · aplikował dziś</p></div><span class="dr-chip dr-chip--info dr-list__extra">Nowe</span><button class="dr-btn dr-btn--ghost dr-btn--sm" type="button">Otwórz</button></li>
+    </ul>
+    <div class="dr-bulkbar" data-dr-bulk="apl" hidden style="margin-top:12px;max-width:520px"><span><span data-dr-bulk-count>0</span> zaznaczone</span><span style="flex:1"></span><button class="dr-btn dr-btn--secondary dr-btn--sm" type="button">Odrzuć</button><button class="dr-btn dr-btn--primary dr-btn--sm" type="button">Zaproś</button></div>
+  </section>
+
+  <section class="cat-sec" id="tabela" aria-labelledby="h-tabela">
+    <header><h2 class="dr-h2" id="h-tabela">Tabela danych</h2><p class="cat-note">Liczby wyrównane do prawej. Na wąskim ekranie tabela przewija się w poziomie w swoim kontenerze.</p></header>
+    <div class="dr-table-wrap" tabindex="0" role="region" aria-labelledby="cap1">
+      <table class="dr-table"><caption id="cap1">Ogłoszenia: ostatnie 30 dni</caption>
+        <thead><tr><th scope="col" aria-sort="none"><button type="button">Stanowisko</button></th><th scope="col">Status</th><th scope="col" class="dr-num" aria-sort="descending"><button type="button">Aplikacje</button></th><th scope="col" class="dr-num">Zaproszenia</th><th scope="col" class="dr-num">Wygasa</th><th scope="col"><span class="dr-visually-hidden">Akcje</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="font-weight:600;color:var(--dr-ink)">Senior ML Engineer</th><td><span class="dr-chip dr-chip--success"><span class="dr-chip__dot"></span>Aktywne</span></td><td class="dr-num">37</td><td class="dr-num">5</td><td class="dr-num">3 dni</td><td><button class="dr-btn dr-btn--ghost dr-btn--sm" type="button">Przedłuż</button></td></tr>
+          <tr><th scope="row" style="font-weight:600;color:var(--dr-ink)">AI Product Manager</th><td><span class="dr-chip dr-chip--success"><span class="dr-chip__dot"></span>Aktywne</span></td><td class="dr-num">21</td><td class="dr-num">2</td><td class="dr-num">19 dni</td><td><button class="dr-btn dr-btn--ghost dr-btn--sm" type="button">Edytuj</button></td></tr>
+          <tr><th scope="row" style="font-weight:600;color:var(--dr-ink)">Prompt Engineer</th><td><span class="dr-chip dr-chip--danger">Wstrzymane</span></td><td class="dr-num">4</td><td class="dr-num">0</td><td class="dr-num">—</td><td><button class="dr-btn dr-btn--ghost dr-btn--sm" type="button">Wznów</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cat-sec" id="alerty" aria-labelledby="h-alerty">
+    <header><h2 class="dr-h2" id="h-alerty">Komunikaty</h2></header>
+    <div class="dr-stack" style="max-width:720px">
+      <div class="dr-alert dr-alert--info" role="note"><span class="dr-alert__icon" aria-hidden="true">i</span><div><p class="dr-alert__title">Match Score liczy się po 24 godzinach</p><p class="dr-alert__body">Pierwsze wyniki zobaczysz jutro rano.</p></div></div>
+      <div class="dr-alert dr-alert--flag" role="note"><span class="dr-alert__icon" aria-hidden="true">!</span><div><p class="dr-alert__title">Ogłoszenie wygasa za 3 dni</p><p class="dr-alert__body">5 kandydatów czeka na odpowiedź dłużej niż 8 dni.</p><div class="dr-alert__actions"><button class="dr-btn dr-btn--secondary dr-btn--sm" type="button">Zobacz kandydatów</button></div></div></div>
+      <div class="dr-alert dr-alert--success" role="status"><span class="dr-alert__icon" aria-hidden="true">✓</span><div><p class="dr-alert__title">Ogłoszenie opublikowane</p><p class="dr-alert__body">Widoczne do 29 grudnia 2026.</p></div></div>
+      <div class="dr-alert dr-alert--danger" role="alert"><span class="dr-alert__icon" aria-hidden="true">!</span><div><p class="dr-alert__title">Płatność nie przeszła</p><p class="dr-alert__body">Bank odrzucił transakcję. Ogłoszenie zapisaliśmy jako szkic.</p></div></div>
+    </div>
+  </section>
+
+  <section class="cat-sec" id="dialog" aria-labelledby="h-dialog">
+    <header><h2 class="dr-h2" id="h-dialog">Dialog i toast</h2></header>
+    <div class="cat-demo"><button class="dr-btn dr-btn--danger" type="button" data-dr-open="dlg1">Zakończ publikację…</button><button class="dr-btn dr-btn--secondary" type="button" data-dr-toast="Kandydat odrzucony" data-dr-toast-action="Cofnij">Pokaż toast</button></div>
+    <dialog class="dr-dialog" id="dlg1" aria-labelledby="dlg1t">
+      <div class="dr-dialog__head"><h2 class="dr-h2" id="dlg1t">Zakończyć publikację?</h2><button class="dr-btn dr-btn--ghost dr-btn--icon dr-btn--sm" type="button" data-dr-close aria-label="Zamknij">✕</button></div>
+      <div class="dr-dialog__body"><p style="margin:0">„Senior ML Engineer” zniknie z wyników wyszukiwania. 37 aplikacji zostanie w panelu. Niewykorzystanych dni publikacji nie zwracamy.</p></div>
+      <div class="dr-dialog__foot"><button class="dr-btn dr-btn--secondary" type="button" data-dr-close>Anuluj</button><button class="dr-btn dr-btn--danger" type="button" data-dr-close>Zakończ publikację</button></div>
+    </dialog>
+  </section>
+
+  <section class="cat-sec" id="pusty" aria-labelledby="h-pusty">
+    <header><h2 class="dr-h2" id="h-pusty">Stan pusty i ładowanie</h2></header>
+    <div class="dr-grid" style="--dr-col:320px">
+      <div class="dr-card dr-empty"><span class="dr-empty__icon" aria-hidden="true">✉</span><h3 class="dr-h3">Jeszcze nikt nie aplikował</h3><p class="dr-small">Pierwsze aplikacje zwykle przychodzą w ciągu 48 godzin od publikacji.</p><div class="dr-row"><button class="dr-btn dr-btn--secondary dr-btn--sm" type="button">Udostępnij ogłoszenie</button></div></div>
+      <div class="dr-card" aria-busy="true" aria-label="Ładowanie ogłoszenia"><div class="dr-card__head"><span class="dr-skeleton" style="width:36px;height:36px;border-radius:10px"></span><div style="flex:1;display:grid;gap:8px"><span class="dr-skeleton" style="width:70%;height:14px"></span><span class="dr-skeleton" style="width:45%"></span></div></div><div class="dr-card__section" style="display:grid;gap:8px"><span class="dr-skeleton"></span><span class="dr-skeleton" style="width:80%"></span></div></div>
+      <div class="dr-card dr-stack" style="gap:10px"><p class="dr-label" style="margin:0">Wykorzystanie pakietu</p><div class="dr-progress" role="progressbar" aria-valuenow="2" aria-valuemin="0" aria-valuemax="3" aria-label="Wykorzystane publikacje"><i style="width:66%"></i></div><p class="dr-small" style="margin:0">2 z 3 publikacji · ważny do 12.2027</p></div>
+    </div>
+  </section>
+
+  <section class="cat-sec" id="paginacja" aria-labelledby="h-pag">
+    <header><h2 class="dr-h2" id="h-pag">Paginacja</h2></header>
+    <nav class="dr-pager" aria-label="Strony wyników"><a href="#" aria-label="Poprzednia strona">←</a><ol><li><a href="#">1</a></li><li><span aria-current="page">2</span></li><li><a href="#">3</a></li><li><span aria-hidden="true" style="padding:0 6px;color:var(--dr-muted)">…</span></li><li><a href="#">8</a></li></ol><a href="#" aria-label="Następna strona">→</a><span class="dr-pager__info">21–40 z 152</span></nav>
+  </section>
+</main>
+</body>
+</html>

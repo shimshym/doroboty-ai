@@ -1,6 +1,7 @@
 import { z } from "zod";
 import marketplace from "./data/marketplace.json" with { type: "json" };
 import people from "./data/people.json" with { type: "json" };
+import seedApplications from "./data/applications.json" with { type: "json" };
 import type { JobWithCompany } from "@/features/jobs/types";
 
 const id = z
@@ -11,6 +12,9 @@ const id = z
 const shortText = z.string().trim().min(1).max(200);
 const text = z.string().trim().max(12000);
 export const MIN_APPLICATION_ANSWER_LENGTH = 20;
+export const MIN_CLARIFICATION_ANSWER_LENGTH = 20;
+export const MAX_CLARIFICATION_ANSWER_LENGTH = 600;
+export const MAX_CLARIFICATION_QUESTION_LENGTH = 400;
 const companySchema = z.object({
   id,
   slug: id,
@@ -95,7 +99,7 @@ export const stageLabels: Record<Stage, string> = {
   hired: "Zatrudnienie",
 };
 export const nextStages: Record<Stage, Stage[]> = {
-  submitted: ["reviewed", "rejected"],
+  submitted: ["reviewed", "interview_invited", "rejected"],
   reviewed: ["interview_invited", "rejected"],
   interview_invited: ["first_conversation_held", "rejected"],
   first_conversation_held: ["continued", "rejected"],
@@ -104,6 +108,34 @@ export const nextStages: Record<Stage, Stage[]> = {
   withdrawn: [],
   hired: [],
 };
+export const terminalStages: Stage[] = ["rejected", "withdrawn", "hired"];
+/** Prepared contribution card (P1) for seeded applications; see contribution.ts. */
+const preparedCardSchema = z.object({
+  ownClaims: z.array(text).max(5),
+  changes: z.array(text).max(5),
+  scope: z.enum(["widened", "unchanged", "unclear", "no_assistant"]),
+  evidence: text,
+  questions: z.array(text.min(1)).min(1).max(3),
+});
+/** One clarifying question (P3) from the employer, answered by the candidate without the assistant. */
+const clarificationSchema = z
+  .object({
+    question: z.string().trim().min(10).max(MAX_CLARIFICATION_QUESTION_LENGTH),
+    askedAt: z.iso.datetime(),
+    answer: z
+      .string()
+      .trim()
+      .min(MIN_CLARIFICATION_ANSWER_LENGTH)
+      .max(MAX_CLARIFICATION_ANSWER_LENGTH)
+      .optional(),
+    answeredAt: z.iso.datetime().optional(),
+  })
+  .refine((c) => (c.answer === undefined) === (c.answeredAt === undefined), {
+    message: "Answer and answer time go together",
+  })
+  .refine((c) => !c.answeredAt || c.answeredAt >= c.askedAt, {
+    message: "Answer cannot precede the question",
+  });
 const applicationSchema = z.object({
   id,
   candidateId: id,
@@ -122,6 +154,8 @@ const applicationSchema = z.object({
     .array(z.object({ stage: z.enum(stages), at: z.iso.datetime(), note: text }))
     .min(1)
     .max(30),
+  preparedCard: preparedCardSchema.optional(),
+  clarification: clarificationSchema.optional(),
 });
 const draftSchema = z.object({
   candidateId: id,
@@ -212,6 +246,8 @@ export type Action =
     }
   | { type: "stage"; applicationId: string; stage: Stage; note: string }
   | { type: "withdraw"; applicationId: string }
+  | { type: "ask"; applicationId: string; question: string }
+  | { type: "answer_question"; applicationId: string; answer: string }
   | { type: "publish"; job: z.infer<typeof jobSchema> }
   | { type: "company"; name: string; description: string };
 
@@ -244,6 +280,22 @@ export function initialState(): State {
     stage: "submitted",
     events: [{ stage: "submitted", at: "2026-11-02T09:00:00.000Z", note: "" }],
   });
+  for (const seed of seedApplications) {
+    const candidate = state.people.find((x) => x.id === seed.candidateId)!;
+    const job = state.jobs.find((x) => x.id === seed.jobId)!;
+    state.applications.push({
+      ...seed,
+      stage: seed.stage as Stage,
+      events: seed.events.map((event) => ({ ...event, stage: event.stage as Stage })),
+      preparedCard: seed.preparedCard as Application["preparedCard"],
+      companyId: job.companyId,
+      jobTitle: job.title,
+      candidateName: candidate.name,
+      cv: candidate.cv,
+      score: candidate.exampleScore,
+      summary: candidate.exampleSummary,
+    });
+  }
   return stateSchema.parse(state);
 }
 export function publishedJobs(state: State): JobWithCompany[] {
@@ -335,6 +387,29 @@ export function transition(
     }
     application.stage = stage;
     application.events.push({ stage, at: now, note: action.type === "stage" ? action.note : "" });
+  } else if (action.type === "ask") {
+    const p = employer();
+    const application = s.applications.find((x) => x.id === action.applicationId);
+    if (!application || application.companyId !== p.companyId)
+      return fail("Nie znaleziono aplikacji.");
+    if (terminalStages.includes(application.stage)) fail("Proces tej aplikacji jest zakończony.");
+    if (application.clarification) fail("Pytanie do tej aplikacji zostało już wysłane.");
+    application.clarification = clarificationSchema.parse({
+      question: action.question,
+      askedAt: now,
+    });
+  } else if (action.type === "answer_question") {
+    const p = candidate();
+    const application = s.applications.find((x) => x.id === action.applicationId);
+    if (!application || application.candidateId !== p.id) return fail("Nie znaleziono aplikacji.");
+    if (!application.clarification || application.clarification.answer)
+      fail("Ta aplikacja nie czeka na odpowiedź.");
+    if (terminalStages.includes(application.stage)) fail("Proces tej aplikacji jest zakończony.");
+    application.clarification = clarificationSchema.parse({
+      ...application.clarification,
+      answer: action.answer,
+      answeredAt: now,
+    });
   } else if (action.type === "publish") {
     const p = employer();
     const job = jobSchema.parse(action.job);

@@ -132,6 +132,7 @@ export function PrivacyPage() {
           Możesz usunąć zmiany przyciskiem „Resetuj scenariusz” w ustawieniach lub wyczyścić dane
           witryny w przeglądarce. Hosting może prowadzić własne logi dostępu.
         </p>
+        <p>Problemy i uwagi zgłaszaj w wątku prototypu na Circle.</p>
       </div>
     </section>
   );

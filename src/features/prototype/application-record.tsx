@@ -21,6 +21,7 @@ export function ApplicationRecord({
   statusRef,
   children,
   footer,
+  answerContent,
 }: {
   application: Pick<
     Application,
@@ -32,6 +33,8 @@ export function ApplicationRecord({
   statusRef?: Ref<HTMLSpanElement>;
   children?: ReactNode;
   footer?: ReactNode;
+  /** Replaces the plain answer, e.g. with the employer's contribution card. */
+  answerContent?: ReactNode;
 }) {
   const candidate = audience === "candidate";
   const title = candidate ? application.jobTitle : application.candidateName;
@@ -71,7 +74,7 @@ export function ApplicationRecord({
             {
               value: "answer",
               label: "Odpowiedź",
-              content: (
+              content: answerContent ?? (
                 <>
                   <h3>Przesłana aplikacja</h3>
                   <p>{application.answer}</p>

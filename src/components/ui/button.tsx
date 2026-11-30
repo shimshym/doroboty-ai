@@ -8,15 +8,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[var(--gui-color-1)] text-[var(--gui-text)] [--control-hover-bg:#ffacef] shadow-[var(--gui-edge-shadow)]",
+          "bg-[var(--dr-action)] text-white [--control-hover-bg:var(--dr-action-hover)] [--control-hover-text:#fff]",
         outline:
-          "bg-white shadow-[var(--gui-edge-shadow)] text-[var(--gui-text)] [--control-hover-bg:var(--gui-color-1-transparent)] aria-expanded:bg-[var(--gui-neutral-3-transparent)]",
+          "bg-[var(--dr-surface)] shadow-[inset_0_0_0_1px_var(--dr-line-strong)] text-[var(--dr-ink-2)] [--control-hover-bg:var(--dr-surface-sunken)] [--control-hover-text:var(--dr-ink)] aria-expanded:bg-[var(--dr-surface-sunken)]",
         secondary:
           "bg-[var(--gui-surface-muted)] text-[var(--gui-text)] [--control-hover-bg:var(--gui-neutral-4)] aria-expanded:bg-[var(--gui-neutral-4-transparent)]",
         ghost:
-          "bg-transparent text-[var(--gui-text)] [--control-hover-bg:var(--gui-color-1-transparent)]",
+          "bg-transparent text-[var(--dr-action)] [--control-hover-bg:var(--dr-action-soft)] [--control-hover-text:var(--dr-action)]",
         destructive:
-          "bg-[var(--gui-error)] [--control-hover-bg:color-mix(in_srgb,var(--gui-error)_85%,var(--gui-text))] text-[var(--gui-neutral-10)] focus-visible:outline-[var(--gui-focus)]",
+          "bg-[var(--dr-surface)] shadow-[inset_0_0_0_1px_var(--dr-line-strong)] text-[var(--dr-danger)] [--control-hover-bg:var(--dr-danger-soft)] [--control-hover-text:var(--dr-danger)] focus-visible:outline-[var(--gui-focus)]",
         link: "bg-transparent px-0 text-[var(--gui-link)] underline-offset-4 hover:underline [--control-hover-bg:var(--gui-color-1-transparent)]",
       },
       size: {
