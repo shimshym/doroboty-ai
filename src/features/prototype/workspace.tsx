@@ -390,6 +390,14 @@ export function ApplyPage() {
                 onClick={() => {
                   setGenerated(assistantProposal(notes, job.title));
                   setUsedProposal(false);
+                  if (
+                    import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN &&
+                    import.meta.env.VITE_PUBLIC_POSTHOG_HOST
+                  )
+                    posthog.capture("application_answer_proposed", {
+                      job_category: job.category,
+                      remote_status: job.remoteStatus,
+                    });
                 }}
               >
                 {generated ? "Zaproponuj ponownie" : "Popraw z asystentem"}
@@ -422,6 +430,14 @@ export function ApplyPage() {
                       setAnswer(generated);
                       setUsedProposal(true);
                       setConsent(false);
+                      if (
+                        import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN &&
+                        import.meta.env.VITE_PUBLIC_POSTHOG_HOST
+                      )
+                        posthog.capture("application_answer_proposal_adopted", {
+                          job_category: job.category,
+                          remote_status: job.remoteStatus,
+                        });
                     }}
                   >
                     Użyj propozycji
@@ -503,7 +519,7 @@ export function ApplyPage() {
                       generated: usedProposal ? generated : "",
                       answer,
                     })
-                  )
+                  ) {
                     setMessage("Szkic został zapisany.");
                     if (
                       import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN &&

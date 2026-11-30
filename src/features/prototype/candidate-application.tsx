@@ -16,6 +16,7 @@ const dateFormat = new Intl.DateTimeFormat("pl-PL", { dateStyle: "medium" });
 /** P3: the candidate answers the employer's one question in a plain field, without the assistant. */
 function EmployerQuestion({ application }: { application: Application }) {
   const { run } = usePrototype();
+  const posthog = usePostHog();
   const id = useId();
   const [answer, setAnswer] = useState("");
   const [attempted, setAttempted] = useState(false);
@@ -28,8 +29,17 @@ function EmployerQuestion({ application }: { application: Application }) {
     event.preventDefault();
     setAttempted(true);
     if (length < MIN_CLARIFICATION_ANSWER_LENGTH) return;
-    if (run({ type: "answer_question", applicationId: application.id, answer }))
+    if (run({ type: "answer_question", applicationId: application.id, answer })) {
       setAnnouncement("Odpowiedź została wysłana pracodawcy.");
+      if (
+        import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN &&
+        import.meta.env.VITE_PUBLIC_POSTHOG_HOST
+      )
+        posthog.capture("clarification_answer_submitted", {
+          application_stage: application.stage,
+          answer_length: length,
+        });
+    }
   }
   return (
     <section className="candidate-question" aria-labelledby={`${id}-title`}>
